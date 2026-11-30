@@ -3,6 +3,7 @@ import { colorQuestPolicy } from "./color-quest";
 import { hearthAndHuePolicy } from "./hearth-and-hue";
 import { sleepTrackerPolicy } from "./sleep-tracker";
 import { studyVillagePolicy } from "./study-village";
+import { mathsUpPolicy } from "./mathsup";
 import type { AppPrivacyPolicy } from "./types";
 
 export const appPrivacyPolicies: AppPrivacyPolicy[] = [
@@ -11,6 +12,7 @@ export const appPrivacyPolicies: AppPrivacyPolicy[] = [
   hearthAndHuePolicy,
   sleepTrackerPolicy,
   studyVillagePolicy,
+  mathsUpPolicy,
 ];
 
 export function appPrivacyPath(slug: string) {
