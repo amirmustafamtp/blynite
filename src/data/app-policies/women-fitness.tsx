@@ -1,15 +1,15 @@
 import type { AppPrivacyPolicy } from "./types";
 
-// Owner-supplied policy and app identity.
+// Owner-supplied policy and section anchors.
 export const fitnessPolicy: AppPrivacyPolicy = {
   slug: "women-fitness",
   name: "Women Fitness – Women Workout",
   platform: "Android",
   contactEmail: "support@blynite.com",
   summary:
-    "Privacy information for Women Fitness – Women Workout — local fitness records, optional accounts and cloud backup, advertising choices, purchases, and support.",
+    "Privacy information for Women Fitness – Women Workout: local fitness records, optional accounts and cloud backup, advertising choices, purchases, subscription verification, and support.",
   status: "published",
-  effectiveDate: "2026-12-01",
+  effectiveDate: "2026-12-07",
   dateLabel: "Last updated",
   hideDirectoryLink: true,
   sections: [
@@ -68,11 +68,11 @@ export const fitnessPolicy: AppPrivacyPolicy = {
               "Email passwords are sent to Firebase Authentication for verification; the app does not log them or store a separate copy. Firebase manages the signed-in session on your device. Verification and password-reset emails are sent when you request these features or create an email account. See the "
             }
             <a href="https://firebase.google.com/support/privacy">
-              {"Firebase privacy information"}
+              {" Firebase privacy information "}
             </a>
             {" and "}
             <a href="https://policies.google.com/privacy">
-              {"Google Privacy Policy"}
+              {" Google Privacy Policy "}
             </a>
             {
               " for the provider’s handling of authentication and security data."
@@ -87,11 +87,11 @@ export const fitnessPolicy: AppPrivacyPolicy = {
             {"To delete your sign-in account, open "}
             <strong>{"Profile → Your account → Delete account"}</strong>
             {
-              " and confirm. A recent sign-in may be required for security. This removes your cloud backup before deleting the Firebase sign-in account; it does not delete local fitness records or cancel Google Play purchases. You can separately reset or remove local records as described below. You can also request account deletion outside the app by emailing "
+              " and confirm. A recent sign-in may be required for security. Where subscription verification is enabled, this removes live billing-verification records first, then cloud backup and the Firebase sign-in account. If billing-record deletion fails, account deletion stops so you can retry. In app versions without server billing, account deletion removes cloud backup and the sign-in account. It does not delete local fitness records or cancel Google Play subscriptions or purchases. You can separately reset or remove local records as described below. You can also request account deletion outside the app by emailing "
             }
             <a href="mailto:support@blynite.com">{"support@blynite.com"}</a>
             {
-              " with the subject “Women Fitness account deletion” and your account email. We will verify ownership before completing the request. Do not send your password. Firebase may retain security or operational records under its applicable retention policies."
+              " with the subject “Women Fitness account deletion” and your account email. We will verify ownership before completing the request. Do not send your password or purchase token. The billing security-guard and recovery-history limits in Retention and deletion also apply to outside-app requests. Firebase may retain security or operational records under its applicable retention policies."
             }
           </p>
         </>
@@ -115,7 +115,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
             {"When you confirm "}
             <strong>{"Back up now"}</strong>
             {
-              ", selected workout progress and workout-plan records are stored in Google Cloud Firestore in Frankfurt, Germany ("
+              ", selected workout progress and workout-plan records are stored in Google Cloud Firestore in Frankfurt, Germany ( "
             }
             <code>{"europe-west3"}</code>
             {
@@ -138,7 +138,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
               " to remove the stored copy while retaining local progress, or delete your account to remove both the cloud copy and sign-in account. Clearing local storage alone does not delete a cloud copy. Cloud records remain until replaced or deleted; Google may retain operational records according to its service policies. Firebase processes data as our infrastructure provider; see its "
             }
             <a href="https://firebase.google.com/support/privacy">
-              {"privacy and security information"}
+              {" privacy and security information "}
             </a>
             {"."}
           </p>
@@ -173,12 +173,12 @@ export const fitnessPolicy: AppPrivacyPolicy = {
               "We do not provide your locally stored fitness records to the advertising SDK. Google's processing of advertising information is described in the "
             }
             <a href="https://policies.google.com/privacy">
-              {"Google Privacy Policy"}
+              {" Google Privacy Policy "}
             </a>
             {" and "}
             <a href="https://policies.google.com/technologies/partner-sites">
               {
-                "How Google uses information from sites or apps that use our services"
+                " How Google uses information from sites or apps that use our services "
               }
             </a>
             {"."}
@@ -197,12 +197,27 @@ export const fitnessPolicy: AppPrivacyPolicy = {
     },
     {
       id: "purchases",
-      title: "Purchases",
+      title: "Purchases and subscription verification",
       content: (
         <>
           <p>
             {
-              "Google Play processes payments for the app's optional ad-free purchase. We do not receive or store your payment-card details. The app receives purchase information from Google Play, such as the product identifier, purchase token, purchase status, and signed purchase data, to verify, acknowledge, and restore your entitlement. A local entitlement flag allows the app to remember ad-free access when offline. Google Play may retain transaction records under its own policies."
+              "Google Play processes payments for optional ad-free purchases and Premium subscriptions, where available. Premium availability depends on the app version and rollout; these subscription disclosures apply when the feature is enabled. We do not receive or store payment-card numbers. Google Play may retain its own transaction records under its policies."
+            }
+          </p>
+          <p>
+            {
+              "For Premium subscription verification and Restore, the app sends Firebase sign-in and app-attestation tokens and the Google Play purchase token over HTTPS to our billing verifier. The verifier checks subscription status with Google Play before granting access and periodically reconciles changes such as renewal, expiry and refund. Background changes may take time to appear while the app is closed; foreground Premium access uses a short verification lease and requires successful verification. This subscription verification is separate from a legacy ad-free purchase stored on the device."
+            }
+          </p>
+          <p>
+            {
+              "The billing verifier uses Cloudflare Workers and a separate EU-jurisdiction Cloudflare D1 database. It stores Firebase account ownership mappings, a one-way account identifier, encrypted Google Play purchase tokens, subscription plan and state, expiry and acknowledgement information, verification timestamps, and retry/scheduling metadata. Aggregate scheduler health counts contain no purchase tokens or raw account identifiers. EU database jurisdiction does not mean all request processing occurs only in the EU. Firebase Authentication and Google Play Integrity also process identity and app-attestation information."
+            }
+          </p>
+          <p>
+            {
+              "We use billing-verification records to provide Premium, verify ownership, acknowledge purchases, restore eligible access, and prevent fraud and account misuse. We do not use purchase history for advertising. Google Play manages subscription payment, renewal and cancellation. Deleting an app account does not cancel a subscription: manage or cancel it in Google Play. A purchase bound to a deleted app account cannot automatically be transferred to a new app account."
             }
           </p>
         </>
@@ -241,7 +256,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "We do not sell your locally stored fitness records or upload them for advertising. Information processed by Google advertising and billing services is handled by those providers for the purposes described above. A support request is processed through your email provider and the app's support mailbox. Those providers may process information in countries outside your own under their respective policies and applicable safeguards."
+              "We do not sell your locally stored fitness records or upload them for advertising. Google advertising and billing services handle information for the purposes described above. Firebase provides optional authentication and cloud backup; Cloudflare processes subscription verification records on our behalf. These providers may process identity, app-security or billing data outside your country. Billing records are used for app functionality and fraud prevention, not advertising. A support request is processed through your email provider and the app's support mailbox. Those providers may process information in countries outside your own under their respective policies and applicable safeguards."
             }
           </p>
           <p>
@@ -270,6 +285,21 @@ export const fitnessPolicy: AppPrivacyPolicy = {
             {
               "You can ask us to delete support correspondence by contacting us. We retain correspondence only as needed to handle the request and associated support issues, or where a longer period is required for a legal obligation or dispute. Data collected by third-party services is retained according to their policies. Use those providers' privacy controls or contact them to exercise choices concerning information they hold."
             }
+          </p>
+          <p>
+            {
+              "Billing-verification records support ownership protection and Restore while your app account exists. Account deletion removes its live billing records as described under Optional accounts. A one-way account hash, without the raw Firebase UID or purchase details in its row, prevents in-flight requests from recreating records for 24 hours after deletion. The next successful scheduled cleanup removes it after that period; service outages can delay physical cleanup. This hash is a security identifier and is not claimed to be anonymous."
+            }
+          </p>
+          <p>
+            {
+              "Cloudflare D1 recovery history can retain earlier encrypted database contents for up to seven days on the current Free plan. Only authorized operators may restore this history; intervening deletion requests must be reapplied before restored data serves users. A future hosting-plan change may change the recovery window and will require an updated disclosure. Google and Firebase may retain their own transaction, security or operational records under their policies."
+            }
+          </p>
+          <p>
+            <a href="https://developers.cloudflare.com/d1/reference/time-travel/">
+              {"Cloudflare recovery-history information"}
+            </a>
           </p>
         </>
       ),
@@ -307,7 +337,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "We use Android's app storage protections for local records and the security mechanisms provided by Google Play for purchases. No device, transmission method, or storage system is completely secure. Protect access to your device and Google Play account."
+              "We use Android's app storage protections for local records, HTTPS for server verification, encrypted purchase-token storage, authenticated account ownership checks and app attestation where subscription verification is enabled, and the security mechanisms provided by Google Play for purchases. No device, transmission method, or storage system is completely secure. Protect access to your device and Google Play account."
             }
           </p>
         </>
