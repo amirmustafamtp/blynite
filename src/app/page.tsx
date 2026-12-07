@@ -4,10 +4,10 @@ import {
   Expertise,
   FinalCTA,
   Process,
-  ProductApproach,
   ServicesGrid,
   WorkShowcase,
 } from "@/components/marketing/sections";
+import { ProductPreview } from "@/components/marketing/product-showcase";
 import { SystemVisual } from "@/components/marketing/system-visual";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/data/site";
@@ -91,13 +91,7 @@ export default function HomePage() {
       </section>
       <section className="section products-section">
         <div className="container">
-          <Eyebrow>Our products</Eyebrow>
-          <h2>
-            Ideas we believe in.
-            <br />
-            Products we build.
-          </h2>
-          <ProductApproach />
+          <ProductPreview />
         </div>
       </section>
       <Process />

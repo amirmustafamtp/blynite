@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProductCard } from "./product-showcase";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -15,7 +16,6 @@ import { expertise, processSteps } from "@/data/site";
 import {
   publicProducts,
   publicCaseStudies,
-  type Product,
   type CaseStudy,
 } from "@/data/catalog";
 
@@ -79,35 +79,6 @@ export function Process({ heading = true }: { heading?: boolean }) {
         </div>
       </div>
     </section>
-  );
-}
-export function ProductCard({ product }: { product: Product }) {
-  return (
-    <article className="catalog-card">
-      {product.screenshot && (
-        <div className="catalog-image">
-          <Image
-            src={product.screenshot.src}
-            alt={product.screenshot.alt}
-            width={1200}
-            height={800}
-          />
-        </div>
-      )}
-      <div className="catalog-card-content">
-        <span className="tag">
-          {product.category} · {product.status}
-        </span>
-        {product.logo && (
-          <Image src={product.logo} width={120} height={60} alt="" />
-        )}
-        <h3>
-          <Link href={`/products/${product.slug}`}>{product.name}</Link>
-        </h3>
-        <p>{product.description}</p>
-        <TextLink href={`/products/${product.slug}`}>Explore product</TextLink>
-      </div>
-    </article>
   );
 }
 export function CaseStudyCard({ study }: { study: CaseStudy }) {

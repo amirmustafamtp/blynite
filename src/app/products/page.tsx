@@ -1,58 +1,77 @@
-import { PageHero, Eyebrow } from "@/components/ui";
-import { FinalCTA, ProductApproach } from "@/components/marketing/sections";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown } from "lucide-react";
+import { Eyebrow } from "@/components/ui";
+import { ProductCollection } from "@/components/marketing/product-showcase";
+import { publicProducts } from "@/data/catalog";
 import { pageMetadata } from "@/lib/metadata";
-
 export const metadata = pageMetadata(
-  "Products",
-  "Our product-building philosophy: meaningful problems, thoughtful experiences, and software designed to evolve.",
+  "Apps & Games",
+  "Explore Blynite’s Android apps and games. Discover home workouts, useful tools, calmer routines, and colorful puzzle adventures.",
   "/products",
 );
 export default function ProductsPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Our products"
-        title="Ideas we believe in. Products we build."
-        description="We build for our partners, and we build for ourselves. Our own product work is an expression of what we believe technology can do."
-      />
-      <section className="section" id="page-content">
-        <div className="container">
-          <ProductApproach full />
-        </div>
-      </section>
-      <section className="section soft-section">
-        <div className="container">
-          <Eyebrow>Our product principles</Eyebrow>
-          <h2>
-            Useful first.
-            <br />
-            Thoughtful throughout.
-          </h2>
-          <div className="principles-grid">
-            {[
-              {
-                title: "Start with a real need.",
-                text: "Understand the problem before imagining the product. Focus on the change that would make a difference.",
-              },
-              {
-                title: "Make complexity feel simple.",
-                text: "Invest in the interactions, the language, and the small details that help people get things done.",
-              },
-              {
-                title: "Build for the next chapter.",
-                text: "Create a sound foundation, listen to how it is used, and leave room to evolve.",
-              },
-            ].map((item, index) => (
-              <div key={item.title}>
-                <span className="mono">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
+      <section className="showcase-hero dark-section">
+        <div className="container showcase-hero-grid">
+          <div>
+            <Eyebrow light>Our products · Apps &amp; Games</Eyebrow>
+            <h1>
+              Useful every day.
+              <br />
+              <span>Enjoyable every time.</span>
+            </h1>
+            <p>
+              Explore apps that support your everyday routines and games that
+              make room for a little discovery. Designed and built by Blynite.
+            </p>
+            <div className="button-row">
+              <a className="button button-primary" href="#apps">
+                Explore Apps <ArrowDown size={18} aria-hidden="true" />
+              </a>
+              <a className="button button-secondary" href="#games">
+                Explore Games <ArrowDown size={18} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="showcase-meta">
+              <span>3 everyday apps</span>
+              <span>3 games to discover</span>
+              <span>Available on Android</span>
+            </div>
+          </div>
+          <div className="showcase-icons" aria-label="Explore Blynite products">
+            {publicProducts.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/products/${p.slug}`}
+                aria-label={`Explore ${p.name}`}
+                style={{ background: p.accent }}
+              >
+                <Image src={p.logo} width={112} height={112} alt="" />
+                <span>{p.name.split(":")[0]}</span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
-      <FinalCTA />
+      <div id="page-content">
+        <ProductCollection group="Apps" />
+        <ProductCollection group="Games" />
+      </div>
+      <section className="product-catalog-footer">
+        <div className="container">
+          <Eyebrow>Thoughtfully built. Always evolving.</Eyebrow>
+          <h2>Have a question or an idea?</h2>
+          <p>
+            We’d love to hear how you use our products and what you’d like to
+            see next.
+          </p>
+          <Link href="/contact" className="text-link">
+            Get in touch <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
     </>
   );
 }
