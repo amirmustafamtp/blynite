@@ -6,6 +6,7 @@ import { studyVillagePolicy } from "./study-village";
 import { mathsUpPolicy } from "./mathsup";
 import { fitnessPolicy } from "./women-fitness";
 import { rickshawRushPolicy } from "./rickshaw-rush";
+import { pindiExpressPolicy } from "./pindi-express-3d";
 import type { AppPrivacyPolicy } from "./types";
 
 export const appPrivacyPolicies: AppPrivacyPolicy[] = [
@@ -17,6 +18,7 @@ export const appPrivacyPolicies: AppPrivacyPolicy[] = [
   mathsUpPolicy,
   fitnessPolicy,
   rickshawRushPolicy,
+  pindiExpressPolicy,
 ];
 
 export function appPrivacyPath(slug: string) {
