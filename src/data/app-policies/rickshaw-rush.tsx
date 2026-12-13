@@ -1,14 +1,14 @@
 import type { AppPrivacyPolicy } from "./types";
 
-// Owner-supplied policy for the offline Android release.
+// Owner-reviewed policy for the optional rewarded-ads edition.
 export const rickshawRushPolicy: AppPrivacyPolicy = {
   slug: "rickshaw-rush",
   name: "Rickshaw Rush",
   platform: "Android",
-  version: "0.1.0 (1)",
+  version: "0.1.0 (3)",
   contactEmail: "support@blynite.com",
   summary:
-    "Privacy information for Rickshaw Rush — offline gameplay, local saves, device access, and support correspondence.",
+    "Privacy information for Rickshaw Rush — offline play, local saves, optional rewarded ads, Google privacy choices, and support.",
   status: "published",
   effectiveDate: "2026-12-13",
   dateLabel: "Last updated",
@@ -20,160 +20,100 @@ export const rickshawRushPolicy: AppPrivacyPolicy = {
       content: (
         <>
           <p>
-            {"This policy covers Blynite’s "}
-            <strong>{"Rickshaw Rush"}</strong>
-            {" for Android, version 0.1.0 (1), package "}
+            {
+              "This policy covers the rewarded-ads edition of Blynite’s Rickshaw Rush for Android, version 0.1.0 (3), package "
+            }
             <code>{"com.blynite.rickshawrush"}</code>
             {"."}
           </p>
-          <p>
-            <strong>{"Rickshaw Rush works offline."}</strong>
-            {
-              " The game keeps your progress on your device and sends no player data to Blynite or third parties. You can play without an account. This version has no ads, analytics, tracking or real-money purchases."
-            }
-          </p>
         </>
       ),
     },
     {
-      id: "what-the-game-saves-on-your-device",
-      title: "What the game saves on your device",
-      content: (
-        <>
-          <ul>
-            <li>
-              <strong>{"Preferences."}</strong>
-              {
-                " The game remembers your language, music, sound, voice and vibration settings, along with your tutorial progress."
-              }
-            </li>
-            <li>
-              <strong>{"Progress and customization."}</strong>
-              {
-                " Mission checkpoints, stars, coins, in-game earnings, vehicles and upgrades let you pick up where you left off. The game also saves your garage choices, including any custom number plate you enter. Please avoid putting personal information on your plate."
-              }
-            </li>
-            <li>
-              <strong>{"Challenges and scores."}</strong>
-              {
-                " The game uses your device’s date to refresh daily challenges. It keeps track of achievements and recent rewards to prevent duplicate payouts. Your best distances appear only on the local leaderboard."
-              }
-            </li>
-          </ul>
-        </>
-      ),
-    },
-    {
-      id: "device-access",
-      title: "Device access",
+      id: "offline-play-and-local-saves",
+      title: "Offline play and local saves",
       content: (
         <>
           <p>
             {
-              "The game uses vibration for feedback when you enable it. The streets and landmarks are part of the game. Rickshaw Rush does not access your location, contacts, photos, camera, microphone or advertising ID."
-            }
-          </p>
-        </>
-      ),
-    },
-    {
-      id: "how-the-game-protects-and-retains-your-saves",
-      title: "How the game protects and retains your saves",
-      content: (
-        <>
-          <p>
-            {
-              "Android restricts access to the game’s private storage. Rickshaw Rush checks saved files for damage, keeps a local recovery copy and may create a temporary file while saving. These checks help detect corruption. The game does not encrypt save files itself."
+              "You can play the game offline and without signing in. When online, the advertising services described below may make requests even if you do not choose to watch an ad. The game saves settings, checkpoints, scores, achievements, earnings, reward records and garage choices in private app storage on your device. It uses the device’s date for daily challenges. Your number plate and leaderboard stay local. Please avoid putting personal information on a custom plate."
             }
           </p>
           <p>
             {
-              "Rickshaw Rush has no cloud save service. Android’s automatic backup is disabled for the app. Separate device-to-device transfer features may still be available depending on your phone and its settings."
+              "Android restricts access to the game’s private storage. Rickshaw Rush checks saved files for damage and keeps a local recovery copy. The game itself does not encrypt those files. It has no cloud save service. Android automatic backup is disabled for this app. Device manufacturers may offer separate device transfer tools."
             }
           </p>
           <p>
             {
-              "Local records stay on your device until the game replaces or resets them, you clear the app’s storage or you uninstall the game."
-            }
-          </p>
-        </>
-      ),
-    },
-    {
-      id: "how-to-delete-your-data",
-      title: "How to delete your data",
-      content: (
-        <>
-          <p>
-            {
-              "To remove your progress, settings and local recovery files, open "
+              "The game keeps local records until it replaces or resets them, you clear the app’s storage or you uninstall the game. To delete them, open "
             }
             <strong>
-              {"Android Settings → Apps → Rickshaw Rush → Storage"}
+              {
+                "Android Settings → Apps → Rickshaw Rush → Storage → Clear storage"
+              }
             </strong>
-            {" and select "}
-            <strong>{"Clear data"}</strong>
-            {" or "}
-            <strong>{"Clear storage"}</strong>
-            {". Menu names vary by device. You can also uninstall the game."}
-          </p>
-          <p>
-            <strong>{"This deletes your progress on that device."}</strong>
-            {" Blynite has no server copy and cannot restore it remotely."}
-          </p>
-        </>
-      ),
-    },
-    {
-      id: "teen-players-and-families",
-      title: "Teen players and families",
-      content: (
-        <>
-          <p>
             {
-              "Rickshaw Rush is intended for players aged 13–15, 16–17 and 18 or older. The same offline privacy practices apply to everyone. There is no chat, public player profile or online score sharing. Parents and guardians are welcome to contact Blynite with privacy questions."
+              " or uninstall the game. This removes your progress on that device. Blynite has no remote copy to restore. The game uses vibration when enabled. Its maps do not use your GPS location."
             }
           </p>
         </>
       ),
     },
     {
-      id: "support-and-privacy-questions",
-      title: "Support and privacy questions",
+      id: "optional-rewarded-ads",
+      title: "Optional rewarded ads",
       content: (
         <>
           <p>
-            {"Email Blynite at "}
+            {
+              "Rewarded offers are available by default when eligible. Each video is optional and starts only after you select "
+            }
+            <strong>{"Watch ad"}</strong>
+            {
+              ". There is no custom adult checkbox or global enable-ads step, and the game does not ask for your date of birth. Rickshaw Rush is intended for players aged 13 and over. If eligible, you may see an offer after a successful delivery. Selecting it can earn 25 in-game rupees after Google confirms the reward. Those rupees can only be used in the game and cannot be transferred or exchanged for money. Choosing to skip or close an ad keeps your original delivery payout."
+            }
+          </p>
+          <p>
+            {
+              "Blynite uses Google AdMob and the Google User Messaging Platform. Google's SDKs may make background consent-status and ad-loading requests even if you do not watch a video. Google may receive data when the app checks privacy requirements or requests, loads and displays ads. Depending on the feature, Google may process your IP address and general location derived from it, ad or app interactions, diagnostics and device or account identifiers. Google uses this data to provide and measure ads, manage privacy choices and detect fraud. The app excludes the Android advertising ID permission, uses nonpersonalized ad requests and does not request device location or send your game saves or custom plate to Google. Nonpersonalized ads can still involve data processing; skipping a video does not mean that no SDK data is sent. Google explains its processing and retention in its "
+            }
+            <a href="https://policies.google.com/privacy">{"Privacy Policy"}</a>
+            {"."}
+          </p>
+          <p>
+            {
+              "Google's User Messaging Platform checks applicable regional privacy requirements and presents a privacy form where required. Ad availability depends on the SDK's eligibility result, your privacy choices, network access and the advertising provider. In "
+            }
+            <strong>{"Settings → Credits & privacy → Ads & privacy"}</strong>
+            {", "}
+            <strong>{"Google privacy choices"}</strong>
+            {
+              " is available where Google requires that control, so you can review or update those choices. Changing your choices does not erase information already processed by Google. You can continue playing without watching rewarded videos."
+            }
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "email-and-third-party-services",
+      title: "Email and third-party services",
+      content: (
+        <>
+          <p>
+            {"For support or privacy questions, email "}
             <a href="mailto:support@blynite.com">{"support@blynite.com"}</a>
             {
-              " for help, privacy questions or requests about your correspondence. Please leave out sensitive information."
+              ". Please avoid including sensitive information. If you email us separately from the game, Blynite receives your email address, message and anything you choose to include. We use that information to respond and retain it as needed for follow-up, dispute resolution and legal obligations. Email providers process the message for delivery and storage. See Blynite’s "
             }
-          </p>
-          <p>
-            {
-              "If you choose to email us outside the game, we receive your email address, message and any information you include. The game does not attach your save files automatically. Email providers process correspondence to deliver and store it. We use your message to respond and retain it as needed for follow-up, dispute resolution and legal obligations."
-            }
-          </p>
-          <p>
-            {"Blynite’s "}
             <a href="https://www.blynite.com/privacy">
               {"website and contact privacy policy"}
             </a>
-            {
-              " explains how we handle website visits and correspondence. Google Play, Android and your device manufacturer have their own privacy practices for the services they provide."
-            }
+            {"."}
           </p>
-        </>
-      ),
-    },
-    {
-      id: "changes-to-this-policy",
-      title: "Changes to this policy",
-      content: (
-        <>
           <p>
             {
-              "If a future release changes how Rickshaw Rush handles data, we will update this policy and the date above to reflect those changes."
+              "Google Play, Android and your device manufacturer have their own privacy practices for the services they provide. If changes to Rickshaw Rush affect how it handles data, Blynite will update this policy."
             }
           </p>
         </>
