@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
     "/apps/privacy",
+    "/apps/rickshaw-rush/delete-account",
     ...publishedAppPrivacyPolicies.map((policy) => appPrivacyPath(policy.slug)),
     ...navigation.map((item) => item.href),
     ...services.map((item) => `/services/${item.slug}`),

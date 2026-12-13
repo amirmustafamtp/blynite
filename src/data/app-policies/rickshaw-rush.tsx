@@ -1,16 +1,16 @@
+import Link from "next/link";
 import type { AppPrivacyPolicy } from "./types";
 
-// Owner-reviewed policy for the optional rewarded-ads edition.
+// Owner-supplied policy including optional Pindi Cup competition.
 export const rickshawRushPolicy: AppPrivacyPolicy = {
   slug: "rickshaw-rush",
   name: "Rickshaw Rush",
   platform: "Android",
-  version: "0.1.0 (3)",
   contactEmail: "support@blynite.com",
   summary:
-    "Privacy information for Rickshaw Rush — offline play, local saves, optional rewarded ads, Google privacy choices, and support.",
+    "Privacy information for Rickshaw Rush — local saves, optional rewarded ads, Pindi Cup competition, online profile deletion, and support.",
   status: "published",
-  effectiveDate: "2026-12-13",
+  effectiveDate: "2026-12-14",
   dateLabel: "Last updated",
   hideDirectoryLink: true,
   sections: [
@@ -21,7 +21,7 @@ export const rickshawRushPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "This policy covers the rewarded-ads edition of Blynite’s Rickshaw Rush for Android, version 0.1.0 (3), package "
+              "This policy covers Blynite’s Rickshaw Rush for Android, including optional Pindi Cup competition, package "
             }
             <code>{"com.blynite.rickshawrush"}</code>
             {"."}
@@ -36,7 +36,7 @@ export const rickshawRushPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "You can play the game offline and without signing in. When online, the advertising services described below may make requests even if you do not choose to watch an ad. The game saves settings, checkpoints, scores, achievements, earnings, reward records and garage choices in private app storage on your device. It uses the device’s date for daily challenges. Your number plate and leaderboard stay local. Please avoid putting personal information on a custom plate."
+              "You can play the game without signing in, using the internet, or enabling ads. The game saves settings, checkpoints, scores, achievements, earnings, reward records and garage choices in private app storage on your device. It uses the device’s date for daily challenges. Your custom number plate and offline scores stay local. Pindi Cup uses a separate online leaderboard. Please avoid putting personal information on a custom plate."
             }
           </p>
           <p>
@@ -67,29 +67,63 @@ export const rickshawRushPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "Rewarded offers are available by default when eligible. Each video is optional and starts only after you select "
-            }
-            <strong>{"Watch ad"}</strong>
-            {
-              ". There is no custom adult checkbox or global enable-ads step, and the game does not ask for your date of birth. Rickshaw Rush is intended for players aged 13 and over. If eligible, you may see an offer after a successful delivery. Selecting it can earn 25 in-game rupees after Google confirms the reward. Those rupees can only be used in the game and cannot be transferred or exchanged for money. Choosing to skip or close an ad keeps your original delivery payout."
+              "If eligible, you may see an optional rewarded ad offer after a successful delivery. The game does not ask for your age or date of birth. Selecting it can earn 25 in-game rupees after Google confirms the reward. Those rupees can only be used in the game and cannot be transferred or exchanged for money. Choosing to skip or close an ad keeps your original delivery payout."
             }
           </p>
           <p>
             {
-              "Blynite uses Google AdMob and the Google User Messaging Platform. Google's SDKs may make background consent-status and ad-loading requests even if you do not watch a video. Google may receive data when the app checks privacy requirements or requests, loads and displays ads. Depending on the feature, Google may process your IP address and general location derived from it, ad or app interactions, diagnostics and device or account identifiers. Google uses this data to provide and measure ads, manage privacy choices and detect fraud. The app excludes the Android advertising ID permission, uses nonpersonalized ad requests and does not request device location or send your game saves or custom plate to Google. Nonpersonalized ads can still involve data processing; skipping a video does not mean that no SDK data is sent. Google explains its processing and retention in its "
+              "Blynite uses Google AdMob and the Google User Messaging Platform. When you play online, Google may receive data when the app checks whether a regional privacy choice is required, asks for your choice or prepares an eligible ad, including before you choose to watch an ad. Depending on the feature, Google may process your IP address and general location derived from it, ad or app interactions, diagnostics and device or account identifiers. Google uses this data to provide and measure ads, manage privacy choices and detect fraud. The app excludes the Android advertising ID permission, disables ad personalization and does not request device location or send your game saves or custom plate to Google. Google’s SDK can still process data for the purposes described here. Google explains its processing and retention in its "
             }
             <a href="https://policies.google.com/privacy">{"Privacy Policy"}</a>
             {"."}
           </p>
           <p>
-            {
-              "Google's User Messaging Platform checks applicable regional privacy requirements and presents a privacy form where required. Ad availability depends on the SDK's eligibility result, your privacy choices, network access and the advertising provider. In "
-            }
+            {"Open "}
             <strong>{"Settings → Credits & privacy → Ads & privacy"}</strong>
-            {", "}
+            {
+              " for privacy information and, where Google provides the control, "
+            }
             <strong>{"Google privacy choices"}</strong>
             {
-              " is available where Google requires that control, so you can review or update those choices. Changing your choices does not erase information already processed by Google. You can continue playing without watching rewarded videos."
+              " to review or update your choices. The game displays Google’s privacy form when required by the SDK. You can skip every ad offer and play offline. Offline play prevents the game from making ad requests while disconnected."
+            }
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "optional-pindi-cup-competition",
+      title: "Optional Pindi Cup competition",
+      content: (
+        <>
+          <p>
+            {
+              "You can join Pindi Cup as a guest through the Competition menu. Firebase Authentication assigns a guest account ID. Firebase App Check and Google Play Integrity check that the request comes from the game. These services process authentication tokens and app or device integrity information. Our hosting provider may receive network request metadata, including IP addresses, when the app connects."
+            }
+          </p>
+          <p>
+            {
+              "Blynite stores your preset nickname, guest identifier, competition scores, attempts, friend challenges, reports and information used to prevent abuse. When you submit a run, the server checks its game inputs to verify the result. It stores a digest of the inputs with the verified result. This is separate from your offline save and earned in-game rupees."
+            }
+          </p>
+          <p>
+            {
+              "Other players can see your nickname, weekly best and rank on the leaderboard. A friend you challenge can see the relevant game result. A shared challenge link or share card can show your nickname and challenge score to people who receive it. Sharing through another app is your choice. That app handles the content under its own privacy policy."
+            }
+          </p>
+          <p>
+            {"You can request deletion in "}
+            <strong>
+              {"Competition → Competition privacy → Delete online profile"}
+            </strong>
+            {
+              " when you are signed in and the service is available. You can also "
+            }
+            <Link href="/apps/rickshaw-rush/delete-account">
+              {"request deletion on Blynite’s website"}
+            </Link>
+            {
+              ". We check that the request applies to your profile before deleting it. Deletion covers your guest account and associated competition records. We may retain some information where necessary for security, fraud prevention or legal obligations. Online profile deletion leaves your offline progress on your device."
             }
           </p>
         </>
