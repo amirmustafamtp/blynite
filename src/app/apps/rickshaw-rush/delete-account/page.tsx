@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Rickshaw Rush Account Deletion",
-  "Delete your Rickshaw Rush Pindi Cup online profile or contact Blynite Support to request deletion when you cannot access it.",
+  "Delete your Rickshaw Rush online profile, remove a recovery backup, or contact Blynite Support to request deletion.",
   "/apps/rickshaw-rush/delete-account",
 );
 
@@ -13,8 +13,8 @@ export default function RickshawRushDeleteAccountPage() {
     <>
       <PageHero
         eyebrow="Rickshaw Rush · Account deletion"
-        title="Delete your Rickshaw Rush Pindi Cup profile"
-        description="Remove your online competition profile or request help from Blynite Support."
+        title="Delete your Rickshaw Rush online profile"
+        description="Remove your online profile or recovery backup, or request help from Blynite Support."
       />
       <article
         id="page-content"
@@ -38,7 +38,7 @@ export default function RickshawRushDeleteAccountPage() {
           <div>
             <dt>Last updated</dt>
             <dd>
-              <time dateTime="2026-12-14">December 14, 2026</time>
+              <time dateTime="2026-12-18">December 18, 2026</time>
             </dd>
           </div>
         </dl>
@@ -52,6 +52,16 @@ export default function RickshawRushDeleteAccountPage() {
             {
               " and confirm. This deletes your guest profile and associated online competition records, including ranks and friend challenges. Your offline game progress stays on your phone."
             }
+          </p>
+        </section>
+        <section className="legal-section">
+          <h2>Remove only your recovery backup</h2>
+          <p>
+            Use Profile → Account recovery to see your latest backup, back up
+            now, replace the recovery key or remove the backup. Restoration uses
+            the last online backup. Device settings, an in-progress checkpoint
+            and Google Play purchases are separate. Use Shop to restore eligible
+            purchases.
           </p>
         </section>
         <section className="legal-section">
@@ -70,6 +80,16 @@ export default function RickshawRushDeleteAccountPage() {
         </section>
         <section className="legal-section">
           <h2>Privacy and retention</h2>
+          <p>
+            Clearing app storage or uninstalling can erase local progress. It
+            does not delete an online profile, free a nickname or cancel
+            purchases.
+          </p>
+          <p>
+            Deleting a profile does not automatically identify and erase every
+            separate analytics or diagnostic record. Contact us for help with a
+            data request.
+          </p>
           <p>
             {"For details about stored data and retention, see the "}
             <Link href="/apps/rickshaw-rush/privacy">

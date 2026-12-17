@@ -10,19 +10,24 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 950 });
     const response = await page.goto(`${base}/privacy`);
     expect(response?.status()).toBe(200);
-    const competition = page.locator("#optional-pindi-cup-competition");
-    await expect(competition).toContainText(
-      "Firebase Authentication assigns a guest account ID",
+    await expect(page.locator("#optional-account-recovery")).toContainText(
+      "We also store your posting preference and a verification digest of your recovery key",
     );
-    await expect(competition).toContainText(
-      "Online profile deletion leaves your offline progress on your device",
+    await expect(
+      page.locator("#online-profile-scores-and-invitations"),
+    ).toContainText(
+      "New named profiles start with automatic score posting enabled",
     );
-    await competition
-      .getByRole("link", { name: "request deletion on Blynite’s website" })
+    await expect(
+      page.locator("#optional-gameplay-analytics-and-crash-reports"),
+    ).toContainText("Both options start off");
+    await page
+      .locator("#deletion-and-support")
+      .getByRole("link", { name: "account deletion instructions" })
       .click();
     await expect(page).toHaveURL(`${base}/delete-account`);
     await expect(page.locator("h1")).toHaveText(
-      "Delete your Rickshaw Rush Pindi Cup profile",
+      "Delete your Rickshaw Rush online profile",
     );
     await expect(
       page.getByRole("link", {
@@ -38,6 +43,12 @@ for (const width of [1440, 390]) {
     await expect(page.locator("main")).toContainText(
       "Keep your private recovery key, passwords and sign-in tokens private",
     );
+    await expect(
+      page.getByRole("heading", { name: "Remove only your recovery backup" }),
+    ).toBeVisible();
+    await expect(page.locator("main")).toContainText(
+      "does not delete an online profile, free a nickname or cancel purchases",
+    );
     await expect(page.locator("main form")).toHaveCount(0);
     await page
       .getByRole("link", { name: "Rickshaw Rush Privacy Policy", exact: true })
@@ -49,8 +60,8 @@ for (const width of [1440, 390]) {
         "href",
         `https://blynite.com${path}`,
       );
-      await expect(page.locator('time[datetime="2026-12-14"]')).toHaveText(
-        "December 14, 2026",
+      await expect(page.locator('time[datetime="2026-12-18"]')).toHaveText(
+        "December 18, 2026",
       );
       await expect(
         page.locator('meta[name="robots"][content*="noindex"]'),
