@@ -27,27 +27,31 @@ for (const width of [1440, 390]) {
       .click();
     await expect(page).toHaveURL(`${base}/delete-account`);
     await expect(page.locator("h1")).toHaveText(
-      "Delete your Rickshaw Rush online profile",
+      "Rickshaw Rush Account Deletion",
     );
     await expect(
       page.getByRole("link", {
-        name: "email Blynite Support to request deletion",
+        name: "Blynite Support",
+        exact: true,
       }),
     ).toHaveAttribute(
       "href",
-      "mailto:support@blynite.com?subject=Rickshaw%20Rush%20Pindi%20Cup%20deletion%20request",
+      "mailto:support@blynite.com?subject=Rickshaw%20Rush%20deletion%20request",
     );
     await expect(page.locator("main")).toContainText(
-      "Your offline game progress stays on your phone",
+      "Local progress stays on your phone",
     );
     await expect(page.locator("main")).toContainText(
-      "Keep your private recovery key, passwords and sign-in tokens private",
+      "Never send a recovery key, password or authentication token",
     );
-    await expect(
-      page.getByRole("heading", { name: "Remove only your recovery backup" }),
-    ).toBeVisible();
     await expect(page.locator("main")).toContainText(
-      "does not delete an online profile, free a nickname or cancel purchases",
+      "Profile → Account recovery → Turn off backup → Remove backup",
+    );
+    await expect(page.locator("main")).toContainText(
+      "Uninstalling alone leaves the server profile in place",
+    );
+    await expect(page.locator("main")).toContainText(
+      "Deleting a game profile does not request a refund",
     );
     await expect(page.locator("main form")).toHaveCount(0);
     await page
