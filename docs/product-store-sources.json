@@ -180,6 +180,36 @@
         ]
       ],
       "store": "https://play.google.com/store/apps/details?id=com.womenfitness.womenworkout&hl=en"
+    },
+    {
+      "slug": "rickshaw-rush",
+      "package": "com.blynite.rickshawrush",
+      "name": "Rickshaw Rush: Rawalpindi",
+      "description": "Dodge traffic, deliver chai, and race the Metrobus in an offline arcade driving game set in Rawalpindi, Pakistan.",
+      "retrieved": "2026-12-20",
+      "store": "https://play.google.com/store/apps/details?id=com.blynite.rickshawrush",
+      "sources": [
+        [
+          "icon",
+          "https://play-lh.googleusercontent.com/pcsb/AEecphZTiBMY2STQLu1lwO6kxDNECldh_Ccwn74Tl7FmNQtSf7SsNmJY1isKV1NCTQLSXijwCwPwMizBZUUunaG2D8-mmFWsbg=w240-h480"
+        ],
+        [
+          "screen-1",
+          "https://play-lh.googleusercontent.com/pcsb/AEecphaqbWnP8vQIzPfOLvMT1-aULNZbdFZFX8JacHHfFKpvibR7CRTWbQuNbiFPHEoFIdjdOL82hKXlgPB_wZ-of0Jep2bH5Dc=w526-h296"
+        ],
+        [
+          "screen-2",
+          "https://play-lh.googleusercontent.com/pcsb/AEecphZJN6TK1BOWmizco6bFMCMctGdyh1aPyTtv78ublfCOfFyfccG3uGuDZYXE_CfsRjCpi7ITfMDJyXRi5D_qzPQoytTUG73p=w526-h296"
+        ],
+        [
+          "screen-3",
+          "https://play-lh.googleusercontent.com/pcsb/AEecphbP4LVQ3FpvdexWnXDsxKRb78vR5RnOiHbwCyp7i7Mrq-FWosDCeMlUUEPznkZXZf-6-4XtYiMmu4lfHIekG3S6uO6smd4=w526-h296"
+        ],
+        [
+          "screen-4",
+          "https://play-lh.googleusercontent.com/pcsb/AEecphbJm30jwcirHO-V_4Z0ick_RQjl1WXthkjAo6kqOBcedNtND9SIaE6q5viflEscdP6kKJQXenrBC1VXXgkVCT_ou6eGMw=w526-h296"
+        ]
+      ]
     }
   ]
 }

@@ -12,7 +12,9 @@ import {
 } from "@/components/marketing/product-showcase";
 import { pageMetadata } from "@/lib/metadata";
 export function generateStaticParams() {
-  return publicProducts.map((p) => ({ slug: p.slug }));
+  return publicProducts
+    .filter((p) => p.slug !== "rickshaw-rush")
+    .map((p) => ({ slug: p.slug }));
 }
 export async function generateMetadata({
   params,
@@ -31,9 +33,9 @@ export default async function ProductPage({
   const { slug } = await params;
   const p = publicProducts.find((p) => p.slug === slug);
   if (!p) notFound();
-  const related = publicProducts.filter(
-    (item) => item.group === p.group && item.slug !== p.slug,
-  );
+  const related = publicProducts
+    .filter((item) => item.group === p.group && item.slug !== p.slug)
+    .slice(0, 2);
   return (
     <>
       <section

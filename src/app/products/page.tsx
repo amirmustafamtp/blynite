@@ -7,7 +7,7 @@ import { publicProducts } from "@/data/catalog";
 import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "Apps & Games",
-  "Explore Blynite’s Android apps and games. Discover home workouts, useful tools, calmer routines, and colorful puzzle adventures.",
+  "Explore Blynite’s Android apps and games. Discover home workouts, useful tools, calmer routines, colorful puzzles, and arcade driving adventures.",
   "/products",
 );
 export default function ProductsPage() {
@@ -35,8 +35,14 @@ export default function ProductsPage() {
               </a>
             </div>
             <div className="showcase-meta">
-              <span>3 everyday apps</span>
-              <span>3 games to discover</span>
+              <span>
+                {publicProducts.filter((p) => p.group === "Apps").length}{" "}
+                everyday apps
+              </span>
+              <span>
+                {publicProducts.filter((p) => p.group === "Games").length} games
+                to discover
+              </span>
               <span>Available on Android</span>
             </div>
           </div>
@@ -46,6 +52,7 @@ export default function ProductsPage() {
                 key={p.slug}
                 href={`/products/${p.slug}`}
                 aria-label={`Explore ${p.name}`}
+                data-featured={p.slug === "rickshaw-rush" ? "true" : undefined}
                 style={{ background: p.accent }}
               >
                 <Image src={p.logo} width={112} height={112} alt="" />

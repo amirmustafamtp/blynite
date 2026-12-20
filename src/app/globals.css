@@ -3555,3 +3555,21 @@ svg {
     min-height: 44px;
   }
 }
+
+/* Keep the growing catalogue balanced and give Rickshaw Rush its own spotlight. */
+.showcase-icons a[data-featured="true"] {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  padding-block: 15px;
+  gap: 20px;
+}
+.showcase-icons a[data-featured="true"] img {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+}
+@media (min-width: 801px) {
+  #games .app-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

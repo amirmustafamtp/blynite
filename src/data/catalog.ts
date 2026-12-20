@@ -326,6 +326,111 @@ export const products: Product[] = [
     ],
   },
   {
+    slug: "rickshaw-rush",
+    group: "Games",
+    category: "Arcade driving",
+    name: "Rickshaw Rush: Rawalpindi",
+    headline: "Small ride. Big Pindi energy.",
+    description:
+      "Dodge traffic, deliver chai, and race the Metrobus in an offline arcade driving game set in Rawalpindi, Pakistan.",
+    intro:
+      "Take on 17 missions across Pindi, keep your cargo safe, and earn a three-star finish. Customize your rickshaw in the garage or head out for a longer drive in Pindi Ki Sair.",
+    accent: "#fff0bb",
+    platform: "Android",
+    logo: "/products/rickshaw-rush/icon.webp",
+    url: "https://play.google.com/store/apps/details?id=com.blynite.rickshawrush",
+    status: "Available",
+    publication: "published",
+    approvedForPublic: true,
+    privacyPath: "/apps/rickshaw-rush/privacy",
+    supportEmail: "support@blynite.com",
+    features: [
+      {
+        title: "Take a ride through Pindi",
+        description:
+          "Deliver chai and biryani, find a gap in wedding traffic, and race the Metrobus across 17 missions.",
+      },
+      {
+        title: "Make it your rickshaw",
+        description:
+          "Spend earned Coins on truck art, lights, and a custom number plate.",
+      },
+      {
+        title: "Go a little further",
+        description:
+          "Collect fuel and dodge roadworks in Pindi Ki Sair, or replay a delivery for a three-star finish.",
+      },
+    ],
+    steps: [
+      {
+        title: "Choose your mission",
+        description:
+          "Pick a delivery or challenge on the streets of Rawalpindi.",
+      },
+      {
+        title: "Find your gap",
+        description: "Dodge traffic, protect your cargo, and time your Boost.",
+      },
+      {
+        title: "Make the next ride yours",
+        description: "Earn Coins, visit the garage, and head out again.",
+      },
+    ],
+    faq: [
+      {
+        question: "Can I play offline?",
+        answer:
+          "Yes. Missions work offline without an account. Online profiles, leaderboards, account recovery, purchases, and ads require a connection.",
+      },
+      {
+        question: "What can I customize?",
+        answer:
+          "Visit the garage to add truck art, lights, and a custom number plate. Complete all four weekly challenges to unlock Festival Paint.",
+      },
+      {
+        question: "Which languages can I play in?",
+        answer: "Choose English, Urdu, or Roman Urdu in the game.",
+      },
+      {
+        question: "Does the game contain ads or purchases?",
+        answer:
+          "Rickshaw Rush contains banner ads, optional rewarded ads, and Google Play in-app purchases. Removing banners leaves optional rewarded ads available.",
+      },
+      {
+        question: "How do I manage my online profile or data?",
+        answer:
+          "Online features are optional. See the privacy policy and account-deletion page below for account recovery, backup removal, and profile-deletion instructions.",
+      },
+    ],
+    note: "Core missions work offline. Optional online features, advertising, and purchase options are described in the privacy policy.",
+    screenshots: [
+      {
+        src: "/products/rickshaw-rush/screen-1.webp",
+        width: 720,
+        height: 1280,
+        alt: "A rickshaw approaches a wedding procession on Kashmir Road in Rickshaw Rush",
+      },
+      {
+        src: "/products/rickshaw-rush/screen-2.webp",
+        width: 720,
+        height: 1280,
+        alt: "A rickshaw races the Metrobus at Committee Chowk",
+      },
+      {
+        src: "/products/rickshaw-rush/screen-3.webp",
+        width: 720,
+        height: 1280,
+        alt: "Chai Express results showing two stars and mission goals",
+      },
+      {
+        src: "/products/rickshaw-rush/screen-4.webp",
+        width: 720,
+        height: 1280,
+        alt: "Classic Rickshaw garage with truck art, lights, and customization options",
+      },
+    ],
+  },
+  {
     slug: "hearth-and-hue",
     group: "Games",
     category: "Puzzle & restoration",

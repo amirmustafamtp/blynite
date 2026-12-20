@@ -2,13 +2,13 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { publicProducts } from "../../src/data/catalog";
 
-test("catalogue groups the six products and links to their detail pages", async ({
+test("catalogue groups apps and games and links to their detail pages", async ({
   page,
   request,
 }) => {
   await page.goto("/products");
   await expect(page.locator("#apps .app-card")).toHaveCount(3);
-  await expect(page.locator("#games .app-card")).toHaveCount(3);
+  await expect(page.locator("#games .app-card")).toHaveCount(4);
   for (const p of publicProducts) {
     const section = page.locator(`#${p.group.toLowerCase()}`);
     await expect(
@@ -39,7 +39,7 @@ test("catalogue groups the six products and links to their detail pages", async 
   );
 });
 
-for (const width of [1440, 390, 360])
+for (const width of [1440, 900, 390, 360])
   test(`products remain usable and accessible at ${width}px`, async ({
     page,
   }) => {
@@ -108,9 +108,59 @@ for (const width of [1440, 390, 360])
       path: `test-results/products-${width}.png`,
       fullPage: true,
     });
+    await page.goto("/products/rickshaw-rush");
+    await page.screenshot({
+      path: `test-results/product-rickshaw-${width}.png`,
+      fullPage: true,
+    });
+    await page.screenshot({
+      path: `test-results/product-rickshaw-hero-${width}.png`,
+    });
     await page.goto("/products/hearth-and-hue");
     await page.screenshot({
       path: `test-results/product-hearth-${width}.png`,
       fullPage: true,
     });
   });
+
+test("Rickshaw Rush has a dedicated game page, safe depth effects, and data controls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/products");
+  await expect(page.locator(".showcase-meta")).toContainText(
+    "4 games to discover",
+  );
+  const card = page
+    .locator("#games .app-card")
+    .filter({ hasText: "Rickshaw Rush: Rawalpindi" });
+  await card.getByRole("link", { name: "View details", exact: true }).click();
+  await expect(page).toHaveURL("/products/rickshaw-rush");
+  await expect(page.locator("h1")).toHaveText("Small ride.Big Pindi energy.");
+  const scene = page.locator("[data-rickshaw-scene]");
+  const inner = scene.locator(":scope > div");
+  await scene.hover({ position: { x: 40, y: 50 } });
+  await expect
+    .poll(() => inner.evaluate((el) => el.style.getPropertyValue("--scene-x")))
+    .not.toBe("");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect
+    .poll(() => inner.evaluate((el) => getComputedStyle(el).transform))
+    .toBe("none");
+  await expect(
+    page
+      .locator(".product-support")
+      .getByRole("link", { name: "Account deletion" }),
+  ).toHaveAttribute("href", "/apps/rickshaw-rush/delete-account");
+  await page.getByRole("link", { name: "See the gameplay" }).click();
+  await expect(page).toHaveURL(/#gameplay$/);
+  await expect(page.locator(".product-gallery figure")).toHaveCount(4);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  for (const width of [1440, 900, 390, 360]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto("/products/rickshaw-rush");
+    await page.screenshot({
+      path: `test-results/product-rickshaw-hero-${width}.png`,
+    });
+  }
+});

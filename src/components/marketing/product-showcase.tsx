@@ -97,7 +97,7 @@ export function ProductCollection({ group }: { group: "Apps" | "Games" }) {
           <p>
             {group === "Apps"
               ? "Make space for movement, better routines, and the things you need to get done."
-              : "Sort, solve, practice, and discover. Small challenges with something to come back to."}
+              : "Drive through Pindi, sort colorful puzzles, or practice your numbers. Find a world you’ll want to return to."}
           </p>
         </div>
         <div className="app-grid">
