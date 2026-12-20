@@ -20,9 +20,9 @@ import {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const roadLength = 3.8;
-const roadWidth = 2.65;
-const wheelRadius = 0.289;
+const roadLength = 3.5;
+const roadWidth = 2.37;
+const wheelRadius = 0.309;
 const stripeSpacing = 1.9;
 
 function paintedSurface(
@@ -150,30 +150,34 @@ export async function mountDrive(
   const scene = new Scene();
   const camera = new PerspectiveCamera(30, 1, 0.1, 30);
   const car = new Group();
-  const body = model.getObjectByName("Sultan")!;
+  const body = model.getObjectByName("Coach")!;
   const rim = model.getObjectByName("Rim")!;
   const badge = paintedSurface(256, 80, (c) => {
     c.fillStyle = "#ffd459";
-    c.fillRect(0, 0, 256, 80);
+    c.beginPath();
+    c.roundRect(0, 0, 256, 80, 15);
+    c.fill();
     c.fillStyle = "#102633";
-    c.fillRect(5, 5, 246, 70);
-    c.font = "bold 60px sans-serif";
+    c.beginPath();
+    c.roundRect(5, 5, 246, 70, 10);
+    c.fill();
+    c.font = "900 59px sans-serif";
     c.textAlign = "center";
     c.fillStyle = "#fff4cf";
     c.fillText("PINDI", 128, 62);
   });
   const plate = new Mesh(
-    new PlaneGeometry(0.32, 0.1),
-    new MeshBasicMaterial({ map: badge }),
+    new PlaneGeometry(0.63, 0.219),
+    new MeshBasicMaterial({ map: badge, alphaTest: 0.5 }),
   );
-  plate.position.set(0, 0.77, -1.071);
+  plate.position.set(0, 0.925, -1.19);
   plate.rotation.y = Math.PI;
   body.add(plate);
   car.add(body);
   const wheels = [
-    [0, -1],
-    [-0.655, 0.65],
-    [0.655, 0.65],
+    [0, -1.041],
+    [-0.792, 0.794],
+    [0.792, 0.794],
   ].map(([x, z]) => {
     const wheel = new Group();
     wheel.add(rim.clone());
@@ -190,10 +194,10 @@ export async function mountDrive(
   room.dispose();
   pmrem.dispose();
   scene.environment = reflections.texture;
-  scene.environmentIntensity = 0.51;
-  const sun = new DirectionalLight(0xffecd0, 2.25);
-  sun.position.set(-4, 6, -3);
-  const edge = new DirectionalLight(0xffd683, 2.5);
+  scene.environmentIntensity = 0.39;
+  const sun = new DirectionalLight(0xffecd0, 2.08);
+  sun.position.set(-3, 4, -5);
+  const edge = new DirectionalLight(0xffc769, 1.48);
   edge.position.set(2, 3, 4);
   scene.add(sun, edge, new HemisphereLight(0xdaf6ff, 0x674a41, 1.24));
 
@@ -207,10 +211,10 @@ export async function mountDrive(
     targetTilt = 0;
   function render() {
     const phase = time * 1.15;
-    const forward = 0.35 * Math.sin(phase);
+    const forward = 0.215 * Math.sin(phase);
     const travel = time * 3.3;
     const distance = travel + forward;
-    const lateral = 0.16 * Math.sin(phase * 0.75);
+    const lateral = 0.11 * Math.sin(phase * 0.75);
     car.position.set(lateral, 0, -forward);
     car.rotation.y = -0.042 * Math.cos(phase * 0.75);
     body.position.y = 0.012 * Math.sin(time * 12) + 0.006 * Math.sin(time * 19);
@@ -219,15 +223,15 @@ export async function mountDrive(
     wheels[0].rotation.y = 0.024 * Math.sin(phase * 0.75);
     for (const wheel of wheels) wheel.rotation.x = -distance / wheelRadius;
     road.offset.y = (travel / stripeSpacing) % 1;
-    const angle = 0.72 + 0.1 * Math.sin(phase * 0.5) + pan * 0.29;
-    const pitch = 0.275 + tilt * 0.12 + 0.025 * Math.sin(phase);
+    const angle = 0.558 + 0.063 * Math.sin(phase * 0.5) + pan * 0.22;
+    const pitch = 0.157 + tilt * 0.088 + 0.018 * Math.sin(phase);
     const radius = 10.1;
     camera.position.set(
       -radius * Math.sin(angle) * Math.cos(pitch),
-      0.75 + radius * Math.sin(pitch),
+      1.055 + radius * Math.sin(pitch),
       -radius * Math.cos(angle) * Math.cos(pitch),
     );
-    camera.lookAt(0, 0.75, 0);
+    camera.lookAt(0, 1.055, 0);
     renderer.render(scene, camera);
   }
   function resize() {
@@ -237,7 +241,7 @@ export async function mountDrive(
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov =
-      (2 * Math.atan(Math.max(3.8, 4.92 / camera.aspect) / 20.2) * 180) /
+      (2 * Math.atan(Math.max(3.55, 4.51 / camera.aspect) / 20.2) * 180) /
       Math.PI;
     camera.updateProjectionMatrix();
     render();

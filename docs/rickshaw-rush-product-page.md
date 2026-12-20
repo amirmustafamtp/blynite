@@ -20,7 +20,7 @@ Verified on December 20, 2026:
 - Public title: **Rickshaw Rush: Rawalpindi**. Arcade category. Updated December 19, 2026.
 - Live description confirms 17 missions, chai and biryani deliveries, the Metrobus race, Pindi Ki Sair, garage customization, weekly Festival Paint reward, offline missions and English/Urdu/Roman Urdu.
 - The official Play icon and screenshots 1–4 are optimized as local WebP assets. Their source URLs are recorded in `product-store-sources.json`.
-- The 3D model in `ride.glb` contains only the Sultan body and Rim mesh from the game’s `showcase/vehicles.glb`, with materials adapted for the web and the embedded truck art from `showcase/peacocks.png`. The wheel positions come from `world/drive.gd`. The Pindi plate, street and skyline are website additions.
+- The website model in `ride.glb` is a custom 3D interpretation of the original illustrated rickshaw. Its Coach and Rim meshes are separate so the wheels can turn independently of the suspension. The PINDI plate is added in `drive.ts`. The static `ride.webp` is the first rendered frame of the same scene. The street and skyline are website additions.
 - Transparent rickshaw: original game asset `assets/art/hero.png`.
 - Wordmark: original `rickshaw-rush-logo.png` from the game’s Play Store graphics kit.
 - Bazaar panorama: existing `marketing/play-50-approval/source/hero.png` artwork. Used as illustration, separately from the gameplay gallery.
