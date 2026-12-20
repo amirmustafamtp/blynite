@@ -4,7 +4,7 @@ English product page: `/products/rickshaw-rush`. Added to the Games collection o
 
 ## Design direction
 
-The hero follows the game’s three-wheeler down a miniature road against an illustrated Rawalpindi skyline. The road markings and wheels move together, the body leans on its suspension and the camera follows mouse movement. The bazaar panorama and four Google Play screenshots show the game itself.
+The hero follows the rickshaw through an illustrated Rawalpindi bazaar. The road, wheels and four background layers share the same travel distance. Road signs and lamps pass faster than the shops, rooftops and distant hills. The suspension leans through turns, and the camera responds to mouse movement. The separate panorama and four Google Play screenshots show the game itself.
 
 Palette: Blynite navy `#061B34` in shared navigation; deep teal `#0A3436`, ink `#102C35`, rickshaw yellow `#FFCF4D`, cream `#FFF7E4`, and mint `#8DDCC4` on the game page. Existing Manrope typography stays in place. Copy and section headings align left; only the closing download invitation is centered.
 
@@ -20,7 +20,7 @@ Verified on December 20, 2026:
 - Public title: **Rickshaw Rush: Rawalpindi**. Arcade category. Updated December 19, 2026.
 - Live description confirms 17 missions, chai and biryani deliveries, the Metrobus race, Pindi Ki Sair, garage customization, weekly Festival Paint reward, offline missions and English/Urdu/Roman Urdu.
 - The official Play icon and screenshots 1–4 are optimized as local WebP assets. Their source URLs are recorded in `product-store-sources.json`.
-- The website model in `ride.glb` is a custom 3D interpretation of the original illustrated rickshaw. Its Coach and Rim meshes are separate so the wheels can turn independently of the suspension. The PINDI plate is added in `drive.ts`. The static `ride.webp` is the first rendered frame of the same scene. The street and skyline are website additions.
+- The website model in `ride.glb` is a custom 3D interpretation of the original illustrated rickshaw. Its Coach and Rim meshes are separate so the wheels can turn independently of the suspension. The PINDI plate is added in `drive.ts`. The static `ride.webp` is the first rendered frame of the same scene. The streetscape is original website artwork. Each SVG repeats horizontally, and each layer’s data-loop-metres value sets the distance traveled before it repeats. The layers are still when the 3D renderer is inactive.
 - Transparent rickshaw: original game asset `assets/art/hero.png`.
 - Wordmark: original `rickshaw-rush-logo.png` from the game’s Play Store graphics kit.
 - Bazaar panorama: existing `marketing/play-50-approval/source/hero.png` artwork. Used as illustration, separately from the gameplay gallery.

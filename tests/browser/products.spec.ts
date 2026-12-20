@@ -138,7 +138,7 @@ test("Rickshaw Rush has a dedicated game page, safe depth effects, and data cont
   await expect(page).toHaveURL("/products/rickshaw-rush");
   await expect(page.locator("h1")).toHaveText("Small ride.Big Pindi energy.");
   const scene = page.locator("[data-rickshaw-scene]");
-  const inner = scene.locator(":scope > div");
+  const inner = scene.locator("[data-scene-tilt]");
   await scene.hover({ position: { x: 40, y: 50 } });
   await expect
     .poll(() => inner.evaluate((el) => el.style.getPropertyValue("--scene-x")))
@@ -180,15 +180,38 @@ test("Rickshaw Rush drives, pauses and resumes on mobile", async ({ page }) => {
     name: "Resume driving animation",
   });
   await expect(resume).toBeVisible();
+  const layers = scene.locator("[data-loop-metres]");
+  const offsets = () =>
+    layers.evaluateAll((elements) =>
+      elements.map((el) => new DOMMatrix(getComputedStyle(el).transform).m41),
+    );
+  await expect(layers).toHaveCount(4);
+  const stopped = await offsets();
   const still = await canvas.screenshot();
   expect(await canvas.screenshot()).toEqual(still);
+  expect(await offsets()).toEqual(stopped);
   await resume.click();
   await expect(pause).toBeVisible();
   await expect
     .poll(async () => still.equals(await canvas.screenshot()))
     .toBe(false);
+  await expect
+    .poll(async () => {
+      const moving = await offsets();
+      return moving.every((x, i) => x !== stopped[i]);
+    })
+    .toBe(true);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(pause).toBeHidden();
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
+  const reduced = await offsets();
+  await canvas.screenshot();
+  expect(await offsets()).toEqual(reduced);
 });
 
 test("Rickshaw Rush skips the model when reduced motion is requested", async ({

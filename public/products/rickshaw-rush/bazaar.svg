@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#c87749"/><stop offset="1" stop-color="#684045"/>
+    </linearGradient>
+    <pattern id="shutter" width="10" height="11" patternUnits="userSpaceOnUse">
+      <path fill="#284649" d="M0 0h10v11H0z"/><path stroke="#456260" stroke-width="3" d="M0 1h10"/>
+    </pattern>
+    <pattern id="fabric" width="42" height="50" patternUnits="userSpaceOnUse">
+      <path fill="#c55636" d="M0 0h42v50H0z"/><path fill="#f5c47f" d="M5 0h19l-3 50H0z"/>
+    </pattern>
+    <pattern id="rail" width="14" height="22" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#342d37" stroke-width="3" d="M7 0v22m0-19q-11 8 0 15 11-7 0-15"/>
+    </pattern>
+    <g id="window">
+      <path d="M0 74V23Q0 9 21 0q21 9 21 23v51z" fill="#e3a566"/>
+      <path d="M5 74V25Q5 13 21 6q16 7 16 19v49z" fill="#412f36"/>
+      <path d="M11 65V29q0-8 10-15 10 7 10 15v36" fill="#ffbf67"/>
+      <path stroke="#653f37" stroke-width="4" d="M21 10v59M6 34h30"/>
+    </g>
+    <g id="balcony">
+      <use href="#window" x="12"/><use href="#window" x="73"/><use href="#window" x="134"/>
+      <path d="M0 55h188v22H0z" fill="url(#rail)"/>
+      <path d="M0 54h188M0 76h188" fill="none" stroke="#302d34" stroke-width="5"/>
+      <path d="M-6 78h200l-5 14H0z" fill="#813f30"/><path d="M-6 78h200v6H-6z" fill="#e3a366"/>
+    </g>
+    <g id="awning">
+      <path d="M8 0h162l10 30H-2z" fill="url(#fabric)"/>
+      <path d="M-2 28h182v10H-2z" fill="#773b38"/>
+      <path d="M0 39h178l-8 15H10z" fill="#201d2a" opacity=".55"/>
+    </g>
+    <g id="chai">
+      <path fill="#ffdda0" d="M0 0h42q-2 26-21 26T0 0M-3 28h48v3H-3z"/>
+      <path fill="none" stroke="#ffdda0" stroke-width="4" d="M40 4q22-4-1 13M14-4q7-6-1-11m12 11q7-6 0-14"/>
+    </g>
+    <g id="shop">
+      <path fill="#18383a" d="M0 0h175v118H0z"/>
+      <path fill="#d59152" d="M12 18h150v61H12z"/>
+      <path fill="#613d37" d="M12 46h150v4H12zm44-30h6v66h-6zm56 0h6v66h-6z"/>
+      <path stroke="#8a563f" stroke-width="5" stroke-dasharray="8 7" d="M13 40h149M13 72h149"/>
+      <path fill="#8b4931" d="M0 74h175v41H0z"/><path fill="#ffc174" d="M0 74h175v6H0z"/>
+    </g>
+    <g id="tree">
+      <path d="M-8 0l4-128h10L9 0z" fill="#322e30"/>
+      <path d="M-12-64l-32-58m49 39 37-61" stroke="#322e30" stroke-width="7"/>
+      <path fill="#284e43" d="M-57-112q-49-57 10-66 8-57 59-34 45-7 48 44 46 34 4 62-33 24-63 4-40 13-58-10"/>
+      <path fill="#52734f" d="M-72-140q-8-38 25-38 8-57 59-34 43-7 48 44-16-15-27-10-18-30-51 0-33-4-54 38"/>
+    </g>
+  </defs>
+  <path fill="#405558" d="M0 490h1320v310H0z"/>
+  <path fill="#253c40" d="M0 472h1320v44H0z"/>
+  <path fill="#bc9164" d="M0 502h1320v12H0z"/>
+  <path stroke="#eec275" stroke-dasharray="55 55" stroke-width="9" d="M0 521h1320"/>
+  <path fill="#ad6545" d="M0 325h123v173H0zm1247-25h73v198h-73z"/>
+  <path fill="url(#shutter)" d="M0 388h105v109H0zm1262 0h58v109h-58z"/>
+  <path fill="url(#wall)" d="M85 209h205v288H85z"/>
+  <path fill="#823e36" d="M77 201h220v11H77zm11 17h200v7H88z"/>
+  <path fill="#f2b170" d="M77 201h220v5H77z"/>
+  <use href="#balcony" x="94" y="235"/>
+  <use href="#shop" x="99" y="378"/>
+  <path fill="#285c55" stroke="#f6c68b" stroke-width="3" d="M92 330h191v46H92z"/>
+  <text x="109" y="363" fill="#ffe6ae" font-family="sans-serif" font-weight="bold" font-size="29">CHAI</text>
+  <use href="#chai" transform="translate(221 349) scale(.72)"/>
+  <use href="#awning" x="98" y="377"/>
+  <path fill="#ad8659" d="M290 297h137v201H290z"/>
+  <path fill="#6d4840" d="M287 291h143v13H287z"/>
+  <path fill="url(#shutter)" d="M298 372h121v126H298z"/>
+  <path fill="#477d75" d="M295 338h126l8 33H287z"/>
+  <use href="#tree" x="452" y="503"/>
+  <path fill="#e2a361" d="M530 251h227v246H530z"/>
+  <path fill="#ab6745" d="M529 238h230v13H529zm6 25h217v79H535z"/>
+  <use href="#balcony" x="549" y="264"/>
+  <path fill="url(#shutter)" d="M546 377h193v119H546z"/>
+  <path fill="#21515a" d="M539 362h207l10 33H530z"/>
+  <path fill="#f8bd64" d="M530 395h226v6H530z"/>
+  <path fill="#a74b39" d="M757 274h184v224H757z"/>
+  <use href="#shop" x="762" y="380"/>
+  <path fill="#f0aa5b" d="M753 271h192v9H753z"/>
+  <path fill="#68343b" d="M765 298h167v72H765z"/>
+  <text x="849" y="342" text-anchor="middle" fill="#ffdc8e" font-family="sans-serif" font-size="26" font-weight="bold">BIRYANI</text>
+  <use href="#awning" x="760" y="369"/>
+  <path fill="#846555" d="M941 212h217v286H941z"/>
+  <path fill="#393637" d="M932 202h232v15H932z"/>
+  <use href="#balcony" x="954" y="234"/>
+  <path fill="url(#shutter)" d="M952 363h190v135H952z"/>
+  <path fill="#2b5b59" d="M951 341h198l8 36H940z"/>
+  <use href="#tree" x="1207" y="502"/>
+</svg>

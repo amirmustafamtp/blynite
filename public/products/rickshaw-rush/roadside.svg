@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 800" preserveAspectRatio="none">
+  <defs>
+    <g id="pole">
+      <path fill="#173b3d" d="M-7 0h14v407H-7zM-30 13h60v8h-60zM-27 39h54v6h-54z"/>
+      <path d="M-6 1v404M-26 13h53" stroke="#b5804a" stroke-width="3"/>
+      <path stroke="#163238" stroke-width="6" d="M-21 2v14M21 2v14M-17 29v14M17 29v14"/>
+      <path fill="#274448" d="M-12 359h24v48h-24z"/>
+      <path fill="#d49547" d="M-8 307l16-11v14l-16 11zm0 26 16-11v14l-16 11z"/>
+    </g>
+    <g id="lamp">
+      <path fill="none" stroke="#213c40" stroke-width="9" d="M0 0v-283q0-36 68-36"/>
+      <path fill="#213c40" d="M39-315q8-22 56-7l10 11H39zM-10 0h20v-54h-20z"/>
+      <path fill="#ffdc83" d="M51-311h42q-2 8-21 8t-21-8"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#1a383a" stroke-width="3">
+    <path d="M-220 145q220 85 440 0 220 85 440 0 220 85 440 0 220 85 440 0"/>
+    <path d="M-220 158q220 115 440 0 220 115 440 0 220 115 440 0 220 115 440 0" stroke-width="2"/>
+    <path d="M-220 176q220 91 440 0 220 91 440 0 220 91 440 0 220 91 440 0" stroke-width="2"/>
+  </g>
+  <use href="#pole" x="220" y="131"/><use href="#pole" x="660" y="131"/><use href="#pole" x="1100" y="131"/>
+  <use href="#lamp" x="386" y="542"/><use href="#lamp" x="903" y="542"/>
+  <g font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#fff3cb">
+    <rect x="119" y="252" width="202" height="50" rx="6" fill="#14564f" stroke="#ffedbf" stroke-width="4"/>
+    <text x="220" y="285" font-size="22">RAJA BAZAAR</text>
+    <rect x="1014" y="255" width="172" height="50" rx="6" fill="#14564f" stroke="#ffedbf" stroke-width="4"/>
+    <text x="1100" y="289" font-size="25">SADDAR</text>
+  </g>
+</svg>

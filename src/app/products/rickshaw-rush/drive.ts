@@ -1,5 +1,4 @@
 import {
-  BoxGeometry,
   CanvasTexture,
   DirectionalLight,
   Group,
@@ -20,8 +19,8 @@ import {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const roadLength = 3.5;
-const roadWidth = 2.37;
+const roadLength = 19;
+const roadWidth = 3.15;
 const wheelRadius = 0.309;
 const stripeSpacing = 1.9;
 
@@ -59,27 +58,17 @@ function makeStreet(scene: Scene) {
     c.fillRect(32, 0, 5, 256);
     c.fillRect(475, 0, 5, 256);
     c.fillStyle = "#fff2ce";
-    for (const x of [74, 424]) c.fillRect(x, 32, 14, 132);
+    for (const x of [90, 408]) c.fillRect(x, 32, 14, 132);
   });
   road.wrapT = RepeatWrapping;
   road.repeat.y = roadLength / stripeSpacing;
   road.anisotropy = 4;
-  const slab = new Mesh(
-    new BoxGeometry(roadWidth, 0.15, roadLength),
-    new MeshBasicMaterial({ color: 0x15282f }),
-  );
-  slab.position.y = -0.08;
-  const trim = new Mesh(
-    new BoxGeometry(roadWidth, 0.035, roadLength),
-    new MeshBasicMaterial({ color: 0xe7a23e }),
-  );
-  trim.position.y = -0.172;
   const surface = new Mesh(
     new PlaneGeometry(roadWidth, roadLength),
     new MeshBasicMaterial({ map: road }),
   );
   surface.rotation.x = -Math.PI / 2;
-  scene.add(slab, trim, surface);
+  scene.add(surface);
   return road;
 }
 
@@ -128,6 +117,7 @@ function disposeMeshes(root: Object3D) {
 export async function mountDrive(
   canvas: HTMLCanvasElement,
   signal: AbortSignal,
+  moveStreet: (travel: number) => void,
 ) {
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true });
   if (!gl) return;
@@ -222,6 +212,7 @@ export async function mountDrive(
     body.rotation.x = 0.008 * Math.sin(time * 12 - 0.9);
     wheels[0].rotation.y = 0.024 * Math.sin(phase * 0.75);
     for (const wheel of wheels) wheel.rotation.x = -distance / wheelRadius;
+    moveStreet(travel);
     road.offset.y = (travel / stripeSpacing) % 1;
     const angle = 0.558 + 0.063 * Math.sin(phase * 0.5) + pan * 0.22;
     const pitch = 0.157 + tilt * 0.088 + 0.018 * Math.sin(phase);

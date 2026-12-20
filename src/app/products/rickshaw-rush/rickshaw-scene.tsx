@@ -11,6 +11,7 @@ type Drive = NonNullable<
 
 export function RickshawScene() {
   const scene = useRef<HTMLDivElement>(null);
+  const skyline = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [drive, setDrive] = useState<Drive>();
   const [paused, setPaused] = useState(false);
@@ -18,6 +19,20 @@ export function RickshawScene() {
 
   useEffect(() => {
     const el = canvas.current!;
+    // Each strip is two copies of one block. Move right as the road recedes.
+    const layers = Array.from(
+      skyline.current!.querySelectorAll<HTMLElement>("[data-loop-metres]"),
+      (layer) => ({
+        layer,
+        metres: Number(layer.dataset.loopMetres),
+      }),
+    );
+    function moveStreet(travel: number) {
+      for (const { layer, metres } of layers) {
+        const offset = (travel % metres) / metres;
+        layer.style.transform = `translate3d(${(offset - 1) * 50}%,0,0)`;
+      }
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let controller: AbortController | undefined;
     let onScreen = false;
@@ -29,7 +44,7 @@ export function RickshawScene() {
       const { signal } = controller;
       import("./drive")
         .then(({ mountDrive }) =>
-          signal.aborted ? undefined : mountDrive(el, signal),
+          signal.aborted ? undefined : mountDrive(el, signal, moveStreet),
         )
         .then((instance) => {
           if (!signal.aborted) setDrive(instance);
@@ -40,6 +55,7 @@ export function RickshawScene() {
     }
     function lost() {
       controller?.abort();
+      moveStreet(0);
       setDrive(undefined);
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -87,25 +103,37 @@ export function RickshawScene() {
       onPointerMove={tilt}
       onPointerLeave={reset}
     >
-      <div aria-hidden="true" className={styles.sceneInner} ref={scene}>
-        <div className={styles.skyline} />
+      <div ref={skyline} className={styles.skyline} aria-hidden="true">
+        <div className={styles.hills} data-loop-metres="248" />
+        <div className={styles.rooftops} data-loop-metres="85" />
+        <div className={styles.street}>
+          <div className={styles.bazaar} data-loop-metres="32" />
+          <div className={styles.roadside} data-loop-metres="21" />
+        </div>
+      </div>
+      <Image
+        className={styles.poster}
+        src="/products/rickshaw-rush/ride.webp"
+        width={1043}
+        height={944}
+        alt=""
+        unoptimized
+        priority
+      />
+      <canvas ref={canvas} aria-hidden="true" className={styles.drive} />
+      <div
+        aria-hidden="true"
+        className={styles.sceneInner}
+        ref={scene}
+        data-scene-tilt
+      >
         <span className={`${styles.coin} ${styles.coinOne}`}>★</span>
         <span className={`${styles.coin} ${styles.coinTwo}`}>★</span>
-        <Image
-          className={styles.poster}
-          src="/products/rickshaw-rush/ride.webp"
-          width={1043}
-          height={944}
-          alt=""
-          unoptimized
-          priority
-        />
         <div className={styles.roadSign}>
           <span>Rawalpindi</span>
           <span>Next stop: adventure</span>
         </div>
       </div>
-      <canvas ref={canvas} aria-hidden="true" className={styles.drive} />
       {drive && (
         <button
           type="button"

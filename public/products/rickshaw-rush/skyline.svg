@@ -1,34 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="sky" x2="0" y2="1">
-      <stop stop-color="#29706e"/>
-      <stop offset=".52" stop-color="#ffce78"/>
-      <stop offset="1" stop-color="#dc7451"/>
-    </linearGradient>
-    <pattern id="windows" width="20" height="25" patternUnits="userSpaceOnUse">
-      <path d="M6 18V9q4-8 8 0v9" fill="#164144"/>
+    <pattern id="windows" width="22" height="28" patternUnits="userSpaceOnUse">
+      <path d="M6 19V9q5-8 10 0v10" fill="#254e52"/>
     </pattern>
-    <g id="tower" fill="#38685c">
-      <path d="M-8 0h16l-2-126h-12zM-13-94h26v6h-26zM-11-121h22v4h-22zM-8-127q-3-10 8-17 11 7 8 17z"/>
-      <path stroke="#38685c" stroke-width="2" d="M0-141v-10"/>
+    <g id="minaret">
+      <path d="M-11 0l5-139H6L11 0M-13-135q13-3 26 0l-5 9H-8zM-15-86h30l-6 9H-9zM-10-151q-4-12 10-22 14 10 10 22zM-12-151h24v5h-24z"/>
+      <path d="M0-185v22m-6 15v17m12 0v-17" stroke="currentColor" stroke-width="3"/>
+      <path d="M-3-123h3v32h-4zM-4-74h4v56h-6z" fill="#ffcb84" opacity=".55"/>
     </g>
-    <g id="pylon" fill="none" stroke="#103c3f" stroke-width="4">
-      <path d="M0 0v208M-24 14h48M-19 32h38M-17 8v7m34-7v7"/>
+    <g id="dome">
+      <path d="M-54 0v-25h108V0M-43-24c-21-34 29-39 43-59 14 20 64 25 43 59z"/>
+      <path stroke="currentColor" stroke-width="4" d="M0-98v22M-52-21H52"/>
+      <path fill="#f6c884" opacity=".54" d="M-42-30q-8-21 36-44-32 22-26 44z"/>
+    </g>
+    <g id="tank" fill="#375958">
+      <path d="M-17 0v-49q17-8 34 0V0M-9-54v-4H9v4z"/>
+      <path d="M-17-37h34m-34 11h34m-34 11h34" stroke="#69817a" stroke-width="2"/>
     </g>
   </defs>
-  <path fill="url(#sky)" d="M0 0h600v600H0z"/>
-  <circle cx="165" cy="135" r="65" fill="#ffe9ad"/>
-  <path fill="#ffecd1" opacity=".45" d="M10 147h230l-68 5H10zm322-52h180l-113 4zm-75 73h331l-180 7z"/>
-  <path d="M0 229l106-32 11 4 77-47 71 53 67-13 48 12 130-68 90 51v244H0" fill="#8c9574"/>
-  <path d="M0 195l99 61 120-49 88 33 39-19 62 19 105-55 87 35v213H0" fill="#567e6b"/>
-  <path d="M0 271h37v-21h29v23h58v-44h68v37h116v-10h53v-29h35v37h30v-18h81v24h93v330H0" fill="#38685c"/>
-  <use href="#tower" x="94" y="311"/>
-  <use href="#tower" x="476" y="315"/>
-  <path d="M0 264h39v28h34v-12h25v37h24v-47h55v73h220v-33h40v-31h36v18h29v-33h75v-19h23v355H0" fill="#235654"/>
-  <path fill="url(#windows)" d="M0 302h69v92H0zm504-25h70v95h-70zm-382 0h55v90h-55z"/>
-  <path d="M0 357l63-22 36 13 48-40 250 50 120-36 83 6v272H0" fill="#124943"/>
-  <use href="#pylon" x="52" y="216"/>
-  <use href="#pylon" x="538" y="184"/>
-  <path d="M-15 215q44 22 83 15 235 112 454-32 46 19 90-24M-15 229l52 1q267 148 519-32l58-17M-12 245l65 3q255 152 485-32 33 10 74-3" fill="none" stroke="#103c3f" stroke-width="2"/>
-  <path d="M230 86q10-1 15 6 3-10 15-12m7-17q6-1 11 5 3-7 9-8m10 38q8 0 13 6 2-7 11-9" fill="none" stroke="#153e3d" stroke-width="3" stroke-linecap="round"/>
+  <g color="#4a6c63" fill="currentColor">
+    <use href="#minaret" x="83" y="312"/>
+    <use href="#minaret" x="267" y="312"/>
+    <use href="#dome" transform="translate(175 295) scale(1.28)"/>
+    <use href="#dome" transform="translate(647 277) scale(.73)"/>
+    <use href="#minaret" transform="translate(721 314) scale(.88)"/>
+    <path d="M0 278h52v-21h52v32h140v-23h78v-35h90v36h46v-15h67v-23h78v44h188v-26h90v-28h68v59h51v522H0z"/>
+  </g>
+  <g fill="#325854">
+    <use href="#tank" x="371" y="281"/>
+    <use href="#tank" x="535" y="293"/>
+    <use href="#tank" x="856" y="272"/>
+    <path d="M0 300h81v-14h51v38h73v-21h113v-22h94v19h82v-12h82v26h26v-29h93v54h63v-66h140v-8h65v35h37v500H0z"/>
+    <path fill="url(#windows)" d="M15 307h91v66H15zm208 0h89v84h-89zm105-17h80v71h-80zm284 4h78v70h-78zm154-15h126v97H766z"/>
+  </g>
+  <path stroke="#375758" stroke-width="3" d="M326 288v-88m-24 13h50m-40-9v19m27-19v19m580 38v-91m-22 15h44m-35-11v22m25-22v22"/>
 </svg>
