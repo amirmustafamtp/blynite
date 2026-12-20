@@ -103,55 +103,65 @@ export function RickshawScene() {
       onPointerMove={tilt}
       onPointerLeave={reset}
     >
-      <div ref={skyline} className={styles.skyline} aria-hidden="true">
-        <div className={styles.hills} data-loop-metres="248" />
-        <div className={styles.rooftops} data-loop-metres="85" />
-        <div className={styles.street}>
-          <div className={styles.bazaar} data-loop-metres="32" />
-          <div className={styles.roadside} data-loop-metres="21" />
-        </div>
-      </div>
-      <Image
-        className={styles.poster}
-        src="/products/rickshaw-rush/ride.webp"
-        width={1043}
-        height={944}
-        alt=""
-        unoptimized
-        priority
-      />
-      <canvas ref={canvas} aria-hidden="true" className={styles.drive} />
       <div
+        ref={skyline}
+        className={styles.skyline}
+        data-streetscape
         aria-hidden="true"
-        className={styles.sceneInner}
-        ref={scene}
-        data-scene-tilt
       >
-        <span className={`${styles.coin} ${styles.coinOne}`}>★</span>
-        <span className={`${styles.coin} ${styles.coinTwo}`}>★</span>
-        <div className={styles.roadSign}>
-          <span>Rawalpindi</span>
-          <span>Next stop: adventure</span>
+        <div className={styles.city}>
+          <div className={styles.hills} data-loop-metres="400" />
+          <div className={styles.rooftops} data-loop-metres="140" />
+          <div className={styles.street}>
+            <div className={styles.bazaar} data-loop-metres="54" />
+            <div className={styles.roadside} data-loop-metres="36" />
+          </div>
         </div>
       </div>
-      {drive && (
-        <button
-          type="button"
-          className={styles.playback}
-          title={label}
-          aria-label={label}
-          onClick={() => {
-            reset();
-            setPaused(!paused);
-          }}
+      <canvas ref={canvas} aria-hidden="true" className={styles.drive} />
+      <div className={styles.stage}>
+        <Image
+          className={styles.poster}
+          src="/products/rickshaw-rush/ride.webp"
+          width={1369}
+          height={1314}
+          alt=""
+          unoptimized
+          priority
+        />
+
+        <div
+          aria-hidden="true"
+          className={styles.sceneInner}
+          ref={scene}
+          data-scene-tilt
         >
-          {paused ? (
-            <Play size={19} aria-hidden="true" fill="currentColor" />
-          ) : (
-            <Pause size={19} aria-hidden="true" fill="currentColor" />
-          )}
-        </button>
-      )}
+          <span className={`${styles.coin} ${styles.coinOne}`}>★</span>
+          <span className={`${styles.coin} ${styles.coinTwo}`}>★</span>
+          <div className={styles.roadSign}>
+            <span>Rawalpindi</span>
+            <span>Next stop: adventure</span>
+          </div>
+        </div>
+        {drive && (
+          <button
+            type="button"
+            className={styles.playback}
+            title={label}
+            aria-label={label}
+            onClick={() => {
+              reset();
+              setPaused(!paused);
+            }}
+          >
+            {paused ? (
+              <Play size={19} aria-hidden="true" fill="currentColor" />
+            ) : (
+              <Pause size={19} aria-hidden="true" fill="currentColor" />
+            )}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

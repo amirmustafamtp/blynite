@@ -19,7 +19,7 @@ import {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const roadLength = 19;
+const roadLength = 152;
 const roadWidth = 3.15;
 const wheelRadius = 0.309;
 const stripeSpacing = 1.9;
@@ -40,7 +40,25 @@ function paintedSurface(
 }
 
 function makeStreet(scene: Scene) {
-  const road = paintedSurface(512, 256, (c) => {
+  // Continue the near curb into a shaded pavement across the foreground.
+  const road = paintedSurface(1536, 256, (c) => {
+    c.fillStyle = "#203d41";
+    c.fillRect(0, 0, 1024, 256);
+    for (let x = 0; x < 1024; x += 64) {
+      for (let y = -64; y < 256; y += 128) {
+        c.fillStyle = "#365055";
+        c.fillRect(x, y + (x % 128), 62, 126);
+        c.fillStyle = "#50676a";
+        c.fillRect(x, y + (x % 128), 62, 2);
+      }
+    }
+    const shade = c.createLinearGradient(0, 0, 1024, 0);
+    shade.addColorStop(0, "#092b31");
+    shade.addColorStop(0.95, "#092b3140");
+    shade.addColorStop(1, "#061b24cc");
+    c.fillStyle = shade;
+    c.fillRect(0, 0, 1024, 256);
+    c.translate(1024, 0);
     c.fillStyle = "#3c515a";
     c.fillRect(0, 0, 512, 256);
     for (let i = 0; i < 5000; i++) {
@@ -64,9 +82,10 @@ function makeStreet(scene: Scene) {
   road.repeat.y = roadLength / stripeSpacing;
   road.anisotropy = 4;
   const surface = new Mesh(
-    new PlaneGeometry(roadWidth, roadLength),
+    new PlaneGeometry(roadWidth * 3, roadLength),
     new MeshBasicMaterial({ map: road }),
   );
+  surface.position.x = -roadWidth;
   surface.rotation.x = -Math.PI / 2;
   scene.add(surface);
   return road;
@@ -138,7 +157,7 @@ export async function mountDrive(
     antialias: true,
   });
   const scene = new Scene();
-  const camera = new PerspectiveCamera(30, 1, 0.1, 30);
+  const camera = new PerspectiveCamera(30, 1, 0.1, 100);
   const car = new Group();
   const body = model.getObjectByName("Coach")!;
   const rim = model.getObjectByName("Rim")!;
@@ -225,16 +244,29 @@ export async function mountDrive(
     camera.lookAt(0, 1.055, 0);
     renderer.render(scene, camera);
   }
+  // Keep the vehicle framed by its grid cell while the road fills the hero.
+  const slot = canvas.parentElement!;
   function resize() {
-    const { clientWidth: w, clientHeight: h } = canvas;
-    if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+    const bounds = canvas.getBoundingClientRect();
+    const target = slot.getBoundingClientRect();
+    const { width: w, height: h } = bounds;
+    if (!w || !h || !target.width || !target.height) return;
+    // Limit the cost of the full-width buffer on high-density displays.
+    renderer.setPixelRatio(
+      Math.min(devicePixelRatio, 1.6, Math.sqrt(1_800_000 / (w * h))),
+    );
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
+    const aspect = target.width / target.height;
     camera.fov =
-      (2 * Math.atan(Math.max(3.55, 4.51 / camera.aspect) / 20.2) * 180) /
-      Math.PI;
-    camera.updateProjectionMatrix();
+      (2 * Math.atan(Math.max(3.55, 4.51 / aspect) / 20.2) * 180) / Math.PI;
+    camera.setViewOffset(
+      target.width,
+      target.height,
+      bounds.left - target.left,
+      bounds.top - target.top,
+      w,
+      h,
+    );
     render();
   }
   function tick(now: number) {
@@ -249,6 +281,7 @@ export async function mountDrive(
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
+  observer.observe(slot);
   signal.addEventListener(
     "abort",
     () => {

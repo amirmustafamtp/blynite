@@ -159,6 +159,17 @@ test("Rickshaw Rush has a dedicated game page, safe depth effects, and data cont
   for (const width of [1440, 900, 390, 360]) {
     await page.setViewportSize({ width, height: 950 });
     await page.goto("/products/rickshaw-rush");
+    const hero = page.locator("section:has([data-rickshaw-scene])");
+    const bounds = await hero.boundingBox();
+    expect(bounds?.width).toBe(width);
+    for (const layer of [
+      hero.locator("[data-streetscape]"),
+      hero.locator("canvas"),
+    ]) {
+      expect(await layer.boundingBox()).toEqual(bounds);
+      await expect(layer).toHaveCSS("clip-path", "none");
+      await expect(layer).toHaveCSS("border-radius", "0px");
+    }
     await page.screenshot({
       path: `test-results/product-rickshaw-hero-${width}.png`,
     });

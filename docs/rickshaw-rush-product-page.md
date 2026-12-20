@@ -4,7 +4,7 @@ English product page: `/products/rickshaw-rush`. Added to the Games collection o
 
 ## Design direction
 
-The hero follows the rickshaw through an illustrated Rawalpindi bazaar. The road, wheels and four background layers share the same travel distance. Road signs and lamps pass faster than the shops, rooftops and distant hills. The suspension leans through turns, and the camera responds to mouse movement. The separate panorama and four Google Play screenshots show the game itself.
+The hero follows the rickshaw through an illustrated Rawalpindi bazaar that spans the whole hero. The camera uses the rickshaw’s grid cell to frame the vehicle while the road and pavement extend behind the copy. A dark gradient protects the text on the left on desktop and above the vehicle on phones. The road, wheels and four background layers share the same travel distance. Road signs and lamps pass faster than the shops, rooftops and distant hills. The suspension leans through turns, and the camera responds to mouse movement. The separate panorama and four Google Play screenshots show the game itself.
 
 Palette: Blynite navy `#061B34` in shared navigation; deep teal `#0A3436`, ink `#102C35`, rickshaw yellow `#FFCF4D`, cream `#FFF7E4`, and mint `#8DDCC4` on the game page. Existing Manrope typography stays in place. Copy and section headings align left; only the closing download invitation is centered.
 
