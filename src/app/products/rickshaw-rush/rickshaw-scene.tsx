@@ -1,72 +1,129 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type PointerEvent } from "react";
+import { Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import styles from "./rickshaw-rush.module.css";
+
+type Drive = NonNullable<
+  Awaited<ReturnType<typeof import("./drive").mountDrive>>
+>;
 
 export function RickshawScene() {
   const scene = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [drive, setDrive] = useState<Drive>();
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = canvas.current!;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let controller: AbortController | undefined;
+    let onScreen = false;
+    function sync() {
+      const active = onScreen && !document.hidden && !reduced.matches;
+      setVisible(active);
+      if (!active || controller) return;
+      controller = new AbortController();
+      const { signal } = controller;
+      import("./drive")
+        .then(({ mountDrive }) =>
+          signal.aborted ? undefined : mountDrive(el, signal),
+        )
+        .then((instance) => {
+          if (!signal.aborted) setDrive(instance);
+        })
+        .catch(() => {
+          /* Keep the still frame if WebGL or the model is unavailable. */
+        });
+    }
+    function lost() {
+      controller?.abort();
+      setDrive(undefined);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(el);
+    el.addEventListener("webglcontextlost", lost);
+    reduced.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      controller?.abort();
+      observer.disconnect();
+      el.removeEventListener("webglcontextlost", lost);
+      reduced.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    drive?.play(visible && !paused);
+    return () => drive?.play(false);
+  }, [drive, visible, paused]);
+
   function tilt(event: PointerEvent<HTMLDivElement>) {
-    if (
-      event.pointerType !== "mouse" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
+    if (paused || !visible || event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
     scene.current?.style.setProperty("--scene-x", `${-y * 7}deg`);
     scene.current?.style.setProperty("--scene-y", `${x * 10}deg`);
+    drive?.aim(x, -y);
   }
   function reset() {
-    scene.current?.style.setProperty("--scene-x", "0deg");
-    scene.current?.style.setProperty("--scene-y", "0deg");
+    scene.current?.style.removeProperty("--scene-x");
+    scene.current?.style.removeProperty("--scene-y");
+    drive?.aim(0, 0);
   }
+  const label = paused ? "Resume driving animation" : "Pause driving animation";
   return (
     <div
       data-rickshaw-scene
+      data-driving={drive ? "ready" : undefined}
       className={styles.scene}
       onPointerMove={tilt}
       onPointerLeave={reset}
-      aria-hidden="true"
     >
-      <div className={styles.sceneInner} ref={scene}>
-        <div className={styles.sun} />
-        <div className={styles.cityline}>
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className={styles.road}>
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className={styles.roadEdge} />
+      <div aria-hidden="true" className={styles.sceneInner} ref={scene}>
+        <div className={styles.skyline} />
         <span className={`${styles.coin} ${styles.coinOne}`}>★</span>
         <span className={`${styles.coin} ${styles.coinTwo}`}>★</span>
-        <div className={styles.vehicle}>
-          <Image
-            src="/products/rickshaw-rush/rickshaw.webp"
-            width={832}
-            height={688}
-            alt=""
-            sizes="(max-width: 700px) 90vw, 620px"
-            priority
-          />
-        </div>
+        <Image
+          className={styles.poster}
+          src="/products/rickshaw-rush/ride.webp"
+          width={1043}
+          height={944}
+          alt=""
+          unoptimized
+          priority
+        />
         <div className={styles.roadSign}>
           <span>Rawalpindi</span>
           <span>Next stop: adventure</span>
         </div>
-        <div className={styles.sceneStamp}>
-          Made for the streets.
-          <br />
-          Built for the fun.
-        </div>
       </div>
+      <canvas ref={canvas} aria-hidden="true" className={styles.drive} />
+      {drive && (
+        <button
+          type="button"
+          className={styles.playback}
+          title={label}
+          aria-label={label}
+          onClick={() => {
+            reset();
+            setPaused(!paused);
+          }}
+        >
+          {paused ? (
+            <Play size={19} aria-hidden="true" fill="currentColor" />
+          ) : (
+            <Pause size={19} aria-hidden="true" fill="currentColor" />
+          )}
+        </button>
+      )}
     </div>
   );
 }

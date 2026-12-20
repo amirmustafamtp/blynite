@@ -103,6 +103,7 @@
 .scene {
   position: relative;
   height: 590px;
+  max-width: 690px;
   min-width: 0;
   perspective: 1100px;
 }
@@ -113,103 +114,22 @@
   transform: rotateX(var(--scene-x, 0deg)) rotateY(var(--scene-y, 0deg));
   transition: transform 350ms ease-out;
 }
-.sun {
+.skyline {
   position: absolute;
-  width: 83%;
+  width: 85%;
   aspect-ratio: 1;
   border-radius: 50%;
-  left: 13%;
-  top: 5%;
-  background: #21564e;
-  border: 1px solid #4e7b63;
-  transform: translateZ(-45px);
+  left: 7.5%;
+  top: 50%;
+  background: #21564e url("/products/rickshaw-rush/skyline.svg") center / cover;
+  transform: translateY(-54%) translateZ(-45px);
 }
-.sun::before {
-  content: "";
+.poster {
   position: absolute;
-  width: 22%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #eec86b;
-  top: 7%;
-  left: 13%;
-}
-.cityline {
-  position: absolute;
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  left: 5%;
-  right: 0;
-  bottom: 24%;
-  height: 52%;
-  transform: translateZ(-20px);
-}
-.cityline span {
-  display: block;
-  flex: 1;
-  height: 75%;
-  border: 2px solid #5d8770;
-  background: #174d45;
-  border-radius: 25px 25px 0 0;
-}
-.cityline span:nth-child(2) {
-  height: 90%;
-}
-.cityline span:nth-child(3) {
-  height: 67%;
-}
-.cityline span:nth-child(4) {
-  height: 100%;
-}
-.cityline span:nth-child(5) {
-  height: 55%;
-}
-.road {
-  position: absolute;
-  left: 0;
-  bottom: 7%;
-  width: 110%;
-  height: 215px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 50px;
-  background: #455052;
-  border: 7px solid #e2b951;
-  box-shadow:
-    0 22px 0 #142d30,
-    0 30px 0 #66846d;
-  border-radius: 22px;
-  transform: translateZ(-100px) rotateX(63deg) rotateZ(-13deg);
-}
-.road span {
-  width: 70px;
-  height: 9px;
-  background: #eee2b7;
-}
-.roadEdge {
-  position: absolute;
-  width: 72%;
-  height: 55px;
-  bottom: 11%;
-  left: 17%;
-  border-radius: 50%;
-  background: #071f27;
-  filter: blur(12px);
-  transform: translateZ(15px);
-}
-.vehicle {
-  position: absolute;
-  width: 100%;
-  left: 0;
-  bottom: 12%;
-  transform: translateZ(65px) rotate(-5deg);
-}
-.vehicle img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 22px 5px #08232955);
+  top: 50%;
+  transform: translateY(-50%);
 }
 .roadSign {
   position: absolute;
@@ -257,22 +177,13 @@
 }
 .coinTwo {
   right: -2%;
-  bottom: 26%;
+  bottom: 42%;
   width: 36px;
   height: 36px;
   font-size: 20px;
   transform: translateZ(110px) rotate(15deg);
 }
-.sceneStamp {
-  position: absolute;
-  bottom: 1%;
-  left: 29%;
-  font-size: 11px;
-  line-height: 1.5;
-  color: #c6d8c8;
-  text-align: center;
-  transform: rotate(-7deg) translateZ(45px);
-}
+
 .ticketStrip {
   background: var(--rr-yellow);
   padding: 26px 0;
@@ -648,16 +559,7 @@
   .sceneInner {
     transform: none;
   }
-  .vehicle {
-    width: 85%;
-    left: 5%;
-    bottom: 10%;
-  }
-  .road {
-    height: 150px;
-    bottom: 0;
-    width: 100%;
-  }
+
   .roadSign {
     top: 7%;
     right: 2%;
@@ -666,18 +568,14 @@
   .roadSign span {
     font-size: 20px;
   }
-  .sceneStamp {
-    bottom: 0;
-    left: 35%;
-    font-size: 10px;
-  }
+
   .coinOne {
     left: 2%;
     top: 25%;
   }
   .coinTwo {
     right: 5%;
-    bottom: 28%;
+    bottom: 43%;
   }
   .ticketStrip {
     padding: 24px 0;
@@ -796,5 +694,44 @@
   .sceneInner {
     transform: none;
     transition: none;
+  }
+}
+
+.drive {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+.scene[data-driving] .drive {
+  opacity: 1;
+}
+.scene[data-driving] .poster {
+  opacity: 0;
+}
+.playback {
+  position: absolute;
+  bottom: 3%;
+  right: 1%;
+  display: grid;
+  place-items: center;
+  color: var(--rr-cream);
+  background: #092c30;
+  border: 1px solid #8ddcc48c;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.playback:hover,
+.playback:focus-visible {
+  color: var(--rr-yellow);
+  border-color: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .playback {
+    display: none;
   }
 }

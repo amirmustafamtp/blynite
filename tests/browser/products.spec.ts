@@ -164,3 +164,59 @@ test("Rickshaw Rush has a dedicated game page, safe depth effects, and data cont
     });
   }
 });
+
+test("Rickshaw Rush drives, pauses and resumes on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/products/rickshaw-rush");
+  const scene = page.locator("[data-rickshaw-scene]");
+  await scene.scrollIntoViewIfNeeded();
+  const canvas = scene.locator("canvas");
+  await expect(scene).toHaveAttribute("data-driving", "ready", {
+    timeout: 15000,
+  });
+  const pause = scene.getByRole("button", { name: "Pause driving animation" });
+  await pause.click();
+  const resume = scene.getByRole("button", {
+    name: "Resume driving animation",
+  });
+  await expect(resume).toBeVisible();
+  const still = await canvas.screenshot();
+  expect(await canvas.screenshot()).toEqual(still);
+  await resume.click();
+  await expect(pause).toBeVisible();
+  await expect
+    .poll(async () => still.equals(await canvas.screenshot()))
+    .toBe(false);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(pause).toBeHidden();
+});
+
+test("Rickshaw Rush skips the model when reduced motion is requested", async ({
+  page,
+}) => {
+  let requests = 0;
+  page.on("request", (req) => {
+    if (req.url().endsWith("/ride.glb")) requests++;
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/products/rickshaw-rush");
+  const scene = page.locator("[data-rickshaw-scene]");
+  await scene.scrollIntoViewIfNeeded();
+  await expect(scene.locator("img")).toBeVisible();
+  await expect(scene.getByRole("button")).toHaveCount(0);
+  expect(requests).toBe(0);
+});
+
+test("Rickshaw Rush retains its poster if the 3D model is unavailable", async ({
+  page,
+}) => {
+  await page.route("**/ride.glb", (route) => route.abort());
+  const failed = page.waitForEvent("requestfailed", (request) =>
+    request.url().endsWith("/ride.glb"),
+  );
+  await page.goto("/products/rickshaw-rush");
+  await failed;
+  const scene = page.locator("[data-rickshaw-scene]");
+  await expect(scene.locator("img")).toHaveCSS("opacity", "1");
+  await expect(scene.getByRole("button")).toHaveCount(0);
+});
