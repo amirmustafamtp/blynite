@@ -176,6 +176,32 @@ test("Rickshaw Rush has a dedicated game page, safe depth effects, and data cont
   }
 });
 
+test("Rickshaw Rush keeps the sky clear when an old skyline is cached", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  // The old public SVG included an opaque sky and another moon.
+  await page.route("**/products/rickshaw-rush/skyline.svg", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%"/></svg>',
+    }),
+  );
+  await page.goto("/products/rickshaw-rush");
+  const rooftops = page.locator("[data-streetscape] [data-loop-metres]").nth(1);
+  const skyIsClear = await rooftops.evaluate(async (element) => {
+    const image = new Image();
+    image.src = getComputedStyle(element).backgroundImage.slice(5, -2);
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d")!;
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const sky = ctx.getImageData(0, 0, canvas.width, 15);
+    return sky.data.every((value) => value === 0);
+  });
+  expect(skyIsClear).toBe(true);
+});
+
 test("Rickshaw Rush drives, pauses and resumes on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/products/rickshaw-rush");

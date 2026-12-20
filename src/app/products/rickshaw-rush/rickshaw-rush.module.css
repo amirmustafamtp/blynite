@@ -194,7 +194,8 @@
   background-image: url("/products/rickshaw-rush/hills.svg");
 }
 .rooftops {
-  background-image: url("/products/rickshaw-rush/skyline.svg");
+  /* Bundle the transparent layer so cached versions of the old sky cannot repeat its moon. */
+  background-image: url("./rooftops.svg");
 }
 .bazaar {
   background-image: url("/products/rickshaw-rush/bazaar.svg");
