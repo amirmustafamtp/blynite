@@ -7,9 +7,9 @@ export const fitnessPolicy: AppPrivacyPolicy = {
   platform: "Android",
   contactEmail: "support@blynite.com",
   summary:
-    "Privacy information for Women Fitness – Women Workout: local fitness records, optional accounts and cloud backup, advertising choices, purchases, subscription verification, and support.",
+    "Privacy information for Women Fitness – Women Workout: local fitness records, optional accounts, cloud backup and usage analytics, advertising choices, purchases, subscription verification, and support.",
   status: "published",
-  effectiveDate: "2026-12-07",
+  effectiveDate: "2026-12-22",
   dateLabel: "Last updated",
   hideDirectoryLink: true,
   sections: [
@@ -159,6 +159,35 @@ export const fitnessPolicy: AppPrivacyPolicy = {
       ),
     },
     {
+      id: "optional-usage-analytics",
+      title: "Optional usage analytics",
+      content: (
+        <>
+          <p>
+            {
+              "If you allow usage analytics, Women Fitness uses Google Analytics for Firebase to understand which screens and features people use, where they leave the app, and whether they return. We also use it to understand how ads and in-app purchases perform. Usage analytics can process screen views, app interactions, generic onboarding and workout workflow events, a pseudonymous app instance identifier, app and device information, approximate location derived from IP, engagement data, and ad or purchase events."
+            }
+          </p>
+          <p>
+            {
+              "We use Google AdMob and Google Play integrations with Google Analytics to measure advertising and purchase revenue. Usage analytics does not receive your account ID, contact details, body measurements, fitness goals, medical information, workout records, exercise performance, or text you enter. We do not use fitness interactions to create advertising audiences."
+            }
+          </p>
+          <p>
+            {
+              "Usage analytics is optional and starts only after you allow it. You can stop future collection and clear on-device analytics data under "
+            }
+            <strong>{"Profile → Usage analytics"}</strong>
+            {". For information about previously processed data, see "}
+            <a href="https://firebase.google.com/support/privacy">
+              {"Firebase privacy and security"}
+            </a>
+            {". Advertising privacy choices are managed separately."}
+          </p>
+        </>
+      ),
+    },
+    {
       id: "advertising-and-consent",
       title: "Advertising and consent",
       content: (
@@ -256,7 +285,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "We do not sell your locally stored fitness records or upload them for advertising. Google advertising and billing services handle information for the purposes described above. Firebase provides optional authentication and cloud backup; Cloudflare processes subscription verification records on our behalf. These providers may process identity, app-security or billing data outside your country. Billing records are used for app functionality and fraud prevention, not advertising. A support request is processed through your email provider and the app's support mailbox. Those providers may process information in countries outside your own under their respective policies and applicable safeguards."
+              "We do not sell your locally stored fitness records or upload them for advertising. Google advertising and billing services handle information for the purposes described above. Firebase provides optional authentication and cloud backup; Cloudflare processes subscription verification records on our behalf. Google Analytics for Firebase processes optional usage data for product analytics and monetization reporting as described above. These providers may process identity, app-security or billing data outside your country. Billing records are used for app functionality and fraud prevention, not advertising. A support request is processed through your email provider and the app's support mailbox. Those providers may process information in countries outside your own under their respective policies and applicable safeguards."
             }
           </p>
           <p>
@@ -311,7 +340,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "You may use the app without entering optional height and weight information, reset local progress, manage advertising privacy choices, choose an available ad-free purchase, and control the text-to-speech engine on your device. Depending on where you live, you may have rights to access, correct, delete, or restrict processing of personal information held about you, object to certain processing, or complain to a relevant privacy authority. Contact us about information we hold; for information held independently by Google, use Google's privacy and account controls."
+              "You may use the app without entering optional height and weight information, reset local progress, manage usage analytics and advertising privacy choices, choose an available ad-free purchase, and control the text-to-speech engine on your device. Depending on where you live, you may have rights to access, correct, delete, or restrict processing of personal information held about you, object to certain processing, or complain to a relevant privacy authority. Contact us about information we hold; for information held independently by Google, use Google's privacy and account controls."
             }
           </p>
         </>
