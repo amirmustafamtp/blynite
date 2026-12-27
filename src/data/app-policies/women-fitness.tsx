@@ -9,7 +9,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
   summary:
     "Privacy information for Women Fitness – Women Workout: local fitness records, optional accounts, cloud backup and usage analytics, advertising choices, purchases, subscription verification, and support.",
   status: "published",
-  effectiveDate: "2026-12-22",
+  effectiveDate: "2026-12-27",
   dateLabel: "Last updated",
   hideDirectoryLink: true,
   sections: [
@@ -188,10 +188,39 @@ export const fitnessPolicy: AppPrivacyPolicy = {
       ),
     },
     {
+      id: "workout-notifications",
+      title: "Workout notifications",
+      content: (
+        <>
+          <p>
+            Scheduled reminders run on your device. You can also turn on optional
+            check-ins under <strong>Profile → Workout reminders</strong>. Google
+            Firebase Cloud Messaging uses an app installation identifier, a
+            registration token and device configuration to deliver a shared
+            message. Your phone checks when you last opened the app, your reminder
+            settings and your last check-in to decide whether to show a notification.
+            The app keeps these checks on your phone and does not send workout
+            history or activity dates to the messaging service. Check-ins work
+            independently of usage analytics.
+          </p>
+          <p>
+            To stop check-ins, turn off <strong>Optional check-ins</strong> and
+            save. Your phone immediately stops showing them and requests
+            unsubscription when connected. You can also manage notifications
+            in Android settings.
+          </p>
+        </>
+      ),
+    },
+    {
       id: "advertising-and-consent",
       title: "Advertising and consent",
       content: (
         <>
+          <p>
+            The app remembers on your device whether an ad appeared so it can
+            tailor the wording of the Remove ads offer.
+          </p>
           <p>
             {
               "The app uses Google Mobile Ads to display advertisements to users who have not purchased ad-free access. Google's advertising services may collect and process IP addresses and approximate location inferred from them; device and advertising identifiers; information about the app, device, and operating system; ad interactions; and diagnostic, crash, and performance information. Google uses this information to deliver and measure ads, prevent fraud, maintain security, and improve its services. Personalized advertising, where enabled and permitted by your choices and applicable requirements, may use identifiers and other information to select relevant ads."
