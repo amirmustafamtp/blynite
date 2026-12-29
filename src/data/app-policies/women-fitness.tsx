@@ -225,11 +225,9 @@ export const fitnessPolicy: AppPrivacyPolicy = {
             tailor the wording of the Remove ads offer.
           </p>
           <p>
-            Meta Audience Network is configured as a bidding partner through
-            Google AdMob Mediation.{" "}
-            <strong>Meta bidding is paused as of this policy update.</strong> If
-            bidding resumes, Meta may receive a request to bid for ad space
-            before an ad is shown. Meta can receive that request even if it does
+            When Meta Audience Network bidding is enabled, Google AdMob
+            Mediation may invite Meta to bid for ad space in the app. Meta
+            may receive a bid request before an ad is shown, even if it does
             not win the auction.
           </p>
           <p>
@@ -354,7 +352,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "We do not sell your locally stored fitness records or upload them for advertising. Google processes advertising and billing information for the purposes described above. If Meta bidding resumes, AdMob Mediation may share ad request information with Meta Audience Network to evaluate bids and deliver and measure ads. Google and Meta may process advertising information outside your country."
+              "We do not sell your locally stored fitness records or upload them for advertising. Google processes advertising and billing information for the purposes described above. When Meta Audience Network bidding is enabled, Google AdMob Mediation may share ad request information with Meta to evaluate bids and deliver and measure ads. Google and Meta may process advertising information outside your country."
             }
           </p>
           <p>

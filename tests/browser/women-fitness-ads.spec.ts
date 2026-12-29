@@ -21,13 +21,22 @@ test("app-ads.txt serves the Google and Meta sellers once without redirects", as
   }
 });
 
-test("Women Fitness explains paused bidding, privacy choices and ad suppression", async ({
+test("Women Fitness explains conditional Meta bidding, privacy choices and ad suppression", async ({
   page,
 }) => {
   const response = await page.goto("/apps/women-fitness/privacy");
   expect(response?.status()).toBe(200);
   const advertising = page.locator("#advertising-and-consent");
-  await expect(advertising).toContainText("Meta bidding is paused");
+  const sharing = page.locator("#sharing-and-purposes");
+  for (const section of [advertising, sharing]) {
+    await expect(section).toContainText(
+      "When Meta Audience Network bidding is enabled",
+    );
+    await expect(section).not.toContainText(/bidding (?:is paused|resumes)/i);
+  }
+  await expect(advertising).toContainText(
+    "even if it does not win the auction",
+  );
   await expect(advertising).toContainText(
     "Premium or ad-free access do not see ads",
   );
@@ -38,8 +47,8 @@ test("Women Fitness explains paused bidding, privacy choices and ad suppression"
   await expect(
     advertising.getByRole("link", { name: "Meta Privacy Policy" }),
   ).toHaveAttribute("href", "https://www.facebook.com/privacy/policy/");
-  await expect(page.locator("#sharing-and-purposes")).toContainText(
-    "Meta Audience Network",
+  await expect(sharing).toContainText(
+    "Google AdMob Mediation may share ad request information with Meta",
   );
   await expect(
     page.locator("#information-stored-on-your-device"),
