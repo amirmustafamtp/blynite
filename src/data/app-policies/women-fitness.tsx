@@ -9,7 +9,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
   summary:
     "Privacy information for Women Fitness – Women Workout: local fitness records, optional accounts, cloud backup and usage analytics, advertising choices, purchases, subscription verification, and support.",
   status: "published",
-  effectiveDate: "2026-12-27",
+  effectiveDate: "2026-12-30",
   dateLabel: "Last updated",
   hideDirectoryLink: true,
   sections: [
@@ -218,37 +218,77 @@ export const fitnessPolicy: AppPrivacyPolicy = {
       content: (
         <>
           <p>
+            Women Fitness uses Google Mobile Ads to show ads through Google
+            AdMob. Users with Premium or ad-free access do not see ads. Google
+            Play still processes information needed to manage those purchases.
             The app remembers on your device whether an ad appeared so it can
             tailor the wording of the Remove ads offer.
           </p>
           <p>
-            {
-              "The app uses Google Mobile Ads to display advertisements to users who have not purchased ad-free access. Google's advertising services may collect and process IP addresses and approximate location inferred from them; device and advertising identifiers; information about the app, device, and operating system; ad interactions; and diagnostic, crash, and performance information. Google uses this information to deliver and measure ads, prevent fraud, maintain security, and improve its services. Personalized advertising, where enabled and permitted by your choices and applicable requirements, may use identifiers and other information to select relevant ads."
-            }
+            Meta Audience Network is configured as a bidding partner through
+            Google AdMob Mediation.{" "}
+            <strong>Meta bidding is paused as of this policy update.</strong> If
+            bidding resumes, Meta may receive a request to bid for ad space
+            before an ad is shown. Meta can receive that request even if it does
+            not win the auction.
           </p>
           <p>
-            {
-              "We do not provide your locally stored fitness records to the advertising SDK. Google's processing of advertising information is described in the "
-            }
+            Google may collect your IP address and use it to estimate your
+            general location. It may also collect the Android advertising ID
+            when available, the app set ID, device and operating system details,
+            app launches, ad impressions, taps, video views, and diagnostics
+            such as crashes and loading times.
+          </p>
+          <p>
+            When Meta participates in bidding, it may receive the app name or
+            package, device information, IP address, available advertising
+            identifiers and privacy signals. If Meta serves an ad, it may also
+            process ad views, clicks, video playback and technical diagnostics.
+            These providers use advertising data to select, deliver and measure
+            ads, troubleshoot performance, protect security and detect fraud.
+            Ads may be personalized where permitted by your choices and
+            applicable requirements.
+          </p>
+          <p>
+            We do not share your fitness or health records, including body
+            measurements, workout history or cloud backups, with Google or Meta
+            for advertising. For details, see the{" "}
             <a href="https://policies.google.com/privacy">
-              {" Google Privacy Policy "}
+              Google Privacy Policy
             </a>
-            {" and "}
+            ,{" "}
             <a href="https://policies.google.com/technologies/partner-sites">
-              {
-                " How Google uses information from sites or apps that use our services "
-              }
+              how Google uses information from partner apps
+            </a>{" "}
+            and the{" "}
+            <a href="https://www.facebook.com/privacy/policy/">
+              Meta Privacy Policy
             </a>
-            {"."}
+            .
           </p>
           <p>
-            {
-              "The app uses Google's User Messaging Platform to request advertising privacy choices where required. Ad requests are gated by the platform's consent status. You can reopen available choices through "
-            }
-            <strong>{"Settings → Advertising privacy choices"}</strong>
-            {
-              ". Options depend on your region and the messages configured for the app. You can also manage advertising privacy settings in Android. Purchasing ad-free access disables ads in the app; Google Play still processes information necessary to manage the purchase."
-            }
+            The app uses Google’s User Messaging Platform (UMP) to present
+            privacy choices where required. It only requests ads when the UMP
+            consent status allows it. In the European Economic Area, the United
+            Kingdom and Switzerland, you may be asked for consent to store or
+            access information on your device and to use personal data for
+            personalized ads. In some US states, you may have choices to opt out
+            of targeted advertising or the sale or sharing of personal
+            information.
+          </p>
+          <p>
+            The app is configured to send Meta’s Limited Data Use signal where
+            applicable. In supported US states, this signal restricts how Meta
+            uses the data it receives. It does not block all data transfers.
+            Google’s own processing controls apply separately.
+          </p>
+          <p>
+            To review or change available choices, open{" "}
+            <strong>Settings → Advertising privacy choices</strong>. The options
+            depend on your region and the messages available in the app. You can
+            also reset or delete your advertising ID in Android settings. The
+            separate <strong>Profile → Usage analytics</strong> setting controls
+            optional usage analytics.
           </p>
         </>
       ),
@@ -314,7 +354,12 @@ export const fitnessPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "We do not sell your locally stored fitness records or upload them for advertising. Google advertising and billing services handle information for the purposes described above. Firebase provides optional authentication and cloud backup; Cloudflare processes subscription verification records on our behalf. Google Analytics for Firebase processes optional usage data for product analytics and monetization reporting as described above. These providers may process identity, app-security or billing data outside your country. Billing records are used for app functionality and fraud prevention, not advertising. A support request is processed through your email provider and the app's support mailbox. Those providers may process information in countries outside your own under their respective policies and applicable safeguards."
+              "We do not sell your locally stored fitness records or upload them for advertising. Google processes advertising and billing information for the purposes described above. If Meta bidding resumes, AdMob Mediation may share ad request information with Meta Audience Network to evaluate bids and deliver and measure ads. Google and Meta may process advertising information outside your country."
+            }
+          </p>
+          <p>
+            {
+              "Firebase provides optional authentication and cloud backup; Cloudflare processes subscription verification records on our behalf. Google Analytics for Firebase processes optional usage data for product analytics and monetization reporting as described above. These providers may process identity, app-security or billing data outside your country. Billing records are used for app functionality and fraud prevention, not advertising. A support request is processed through your email provider and the app's support mailbox. Those providers may process information in countries outside your own under their respective policies and applicable safeguards."
             }
           </p>
           <p>
@@ -369,7 +414,7 @@ export const fitnessPolicy: AppPrivacyPolicy = {
         <>
           <p>
             {
-              "You may use the app without entering optional height and weight information, reset local progress, manage usage analytics and advertising privacy choices, choose an available ad-free purchase, and control the text-to-speech engine on your device. Depending on where you live, you may have rights to access, correct, delete, or restrict processing of personal information held about you, object to certain processing, or complain to a relevant privacy authority. Contact us about information we hold; for information held independently by Google, use Google's privacy and account controls."
+              "You may use the app without entering optional height and weight information, reset local progress, manage usage analytics and advertising privacy choices, choose an available ad-free purchase, and control the text-to-speech engine on your device. Depending on where you live, you may have rights to access, correct, delete, or restrict processing of personal information held about you, object to certain processing, or complain to a relevant privacy authority. Contact us about information we hold; for information held independently by Google or Meta, use that provider's privacy and account controls."
             }
           </p>
         </>
